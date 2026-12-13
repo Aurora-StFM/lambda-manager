@@ -41,12 +41,16 @@ class PenButtons : public QObject
 public:
     PenButtons()
     {
-        // New device nodes appear in /dev/input when the pen connects; the
-        // user's access (udev "uaccess") follows a moment later, so scan
-        // after a short delay, and every few seconds as a fallback.
+        // New device nodes appear in /dev/input when the pen connects. The
+        // user's access (udev "uaccess") can follow a moment later, so try
+        // at once and a few more times shortly after; every few seconds as
+        // a fallback. With BlueZ's UserspaceHID=persist the node stays while
+        // the pen sleeps, so a press that wakes the pen isn't missed.
         m_watcher.addPath(QStringLiteral("/dev/input"));
         connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, [this] {
-            QTimer::singleShot(700, this, &PenButtons::scan);
+            for (int ms : {0, 100, 300, 800}) {
+                QTimer::singleShot(ms, this, &PenButtons::scan);
+            }
         });
         m_rescan.setInterval(10000);
         connect(&m_rescan, &QTimer::timeout, this, &PenButtons::scan);
