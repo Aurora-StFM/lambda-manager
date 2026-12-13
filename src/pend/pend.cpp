@@ -44,8 +44,13 @@ public:
         // New device nodes appear in /dev/input when the pen connects. The
         // user's access (udev "uaccess") can follow a moment later, so try
         // at once and a few more times shortly after; every few seconds as
-        // a fallback. With BlueZ's UserspaceHID=persist the node stays while
-        // the pen sleeps, so a press that wakes the pen isn't missed.
+        // a fallback. The node goes away while the pen sleeps: BlueZ only
+        // keeps disconnected devices it counts as keyboards (by icon), and
+        // the Slim Pen's appearance 0x03c7 (digital pen) maps to none, so
+        // UserspaceHID=persist doesn't apply. A press that wakes the pen
+        // recreates the node, and the report follows once BlueZ has
+        // re-subscribed; opening the node at once wins that race in
+        // practice (tested with the Surface Slim Pen, 13 Dec 2026).
         m_watcher.addPath(QStringLiteral("/dev/input"));
         connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, [this] {
             for (int ms : {0, 100, 300, 800}) {
