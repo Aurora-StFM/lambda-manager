@@ -4,7 +4,9 @@
 #include "sysfs.h"
 
 #include <QDBusConnection>
-#include <QDBusInterface>
+#include <QDBusMessage>
+#include <QDBusReply>
+#include <QDBusVariant>
 
 #include <KAuth/Action>
 #include <KAuth/ExecuteJob>
@@ -13,6 +15,15 @@ namespace
 {
 const QString PPD_SERVICE = QStringLiteral("net.hadess.PowerProfiles");
 const QString PPD_PATH = QStringLiteral("/net/hadess/PowerProfiles");
+
+// Read and write the profile with the standard Properties interface, like
+// busctl does. QDBusInterface would first introspect the service, and
+// tuned-ppd's introspection doesn't give Qt the property, so reads came
+// back empty.
+QDBusMessage propertiesCall(const QString &method)
+{
+    return QDBusMessage::createMethodCall(PPD_SERVICE, PPD_PATH, QStringLiteral("org.freedesktop.DBus.Properties"), method);
+}
 
 int mhz(const QString &path, double divisor)
 {
@@ -33,10 +44,11 @@ void Performance::refresh()
 {
     // KDE's power profile: the power-profiles-daemon D-Bus interface, which
     // tuned-ppd provides on Fedora.
-    QDBusInterface ppd(PPD_SERVICE, PPD_PATH, PPD_SERVICE, QDBusConnection::systemBus());
-    const QVariant active = ppd.isValid() ? ppd.property("ActiveProfile") : QVariant();
+    QDBusMessage get = propertiesCall(QStringLiteral("Get"));
+    get << PPD_SERVICE << QStringLiteral("ActiveProfile");
+    const QDBusReply<QDBusVariant> active = QDBusConnection::systemBus().call(get, QDBus::Block, 2000);
     m_profilesAvailable = active.isValid();
-    m_powerProfile = active.toString();
+    m_powerProfile = m_profilesAvailable ? active.value().variant().toString() : QString();
 
     // The Surface's power mode, from the EC through the platform profile
     // class (kernel-spx 6.18.3-18 or later).
@@ -78,9 +90,11 @@ void Performance::setPowerProfile(const QString &profile)
 {
     // Allowed for the active user without a password (as in KDE's own
     // power profile switch).
-    QDBusInterface ppd(PPD_SERVICE, PPD_PATH, PPD_SERVICE, QDBusConnection::systemBus());
-    if (!ppd.isValid() || !ppd.setProperty("ActiveProfile", profile)) {
-        m_lastError = tr("Couldn't switch the power profile: %1").arg(ppd.lastError().message());
+    QDBusMessage set = propertiesCall(QStringLiteral("Set"));
+    set << PPD_SERVICE << QStringLiteral("ActiveProfile") << QVariant::fromValue(QDBusVariant(profile));
+    const QDBusMessage reply = QDBusConnection::systemBus().call(set, QDBus::Block, 5000);
+    if (reply.type() == QDBusMessage::ErrorMessage) {
+        m_lastError = tr("Couldn't switch the power profile: %1").arg(reply.errorMessage());
     } else {
         m_lastError.clear();
     }
