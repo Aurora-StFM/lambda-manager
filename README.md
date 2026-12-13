@@ -53,7 +53,6 @@ src/sysfs.*               reading /sys and running short commands
 src/qml/                  the pages (Kirigami)
 src/helper/               the root helper and its polkit actions
 data/                     desktop entry, AppStream metadata, icon
-tools/make_icon.py        generates the icon (a 3D model, projected)
 ```
 
 ## License
