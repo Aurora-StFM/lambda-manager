@@ -12,11 +12,13 @@ qt_add_qml_module(lambda-manager
         qml/BatteryPage.qml
         qml/KitPage.qml
         qml/StatusCard.qml
+        qml/PerformancePage.qml
     SOURCES
         sysfs.cpp sysfs.h
         deviceinfo.cpp deviceinfo.h
         battery.cpp battery.h
         kitcontrols.cpp kitcontrols.h
+        performance.cpp performance.h
 )
 
 target_compile_definitions(lambda-manager PRIVATE
@@ -26,7 +28,7 @@ target_compile_definitions(lambda-manager PRIVATE
 )
 
 target_link_libraries(lambda-manager PRIVATE
-    Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::QuickControls2
+    Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::DBus
     KF6::CoreAddons KF6::AuthCore
 )
 

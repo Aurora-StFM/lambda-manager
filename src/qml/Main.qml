@@ -48,6 +48,12 @@ Kirigami.ApplicationWindow {
                 onTriggered: root.show("battery", batteryPage)
             },
             Kirigami.Action {
+                text: qsTr("Performance")
+                icon.name: "speedometer"
+                checked: root.section === "performance"
+                onTriggered: root.show("performance", performancePage)
+            },
+            Kirigami.Action {
                 text: qsTr("Kit controls")
                 icon.name: "configure"
                 checked: root.section === "kit"
@@ -65,6 +71,10 @@ Kirigami.ApplicationWindow {
     Component {
         id: batteryPage
         BatteryPage {}
+    }
+    Component {
+        id: performancePage
+        PerformancePage {}
     }
     Component {
         id: kitPage

@@ -2,6 +2,7 @@
 
 #include "lambdahelper.h"
 
+#include <QDir>
 #include <QFile>
 #include <QProcess>
 
@@ -105,6 +106,43 @@ ActionReply LambdaHelper::readserial(const QVariantMap &)
     ActionReply reply = ActionReply::SuccessReply();
     reply.addData(QStringLiteral("serial"), QString::fromUtf8(f.readAll()).trimmed());
     return reply;
+}
+
+ActionReply LambdaHelper::setpowermode(const QVariantMap &args)
+{
+    // The Surface's power mode (the EC's performance mode) through the
+    // platform profile class. Only a mode from the device's own "choices"
+    // list is accepted, so nothing else can be written.
+    const QString mode = args.value(QStringLiteral("mode")).toString();
+    const QDir dir(QStringLiteral("/sys/class/platform-profile"));
+    const QStringList entries = dir.entryList({QStringLiteral("platform-profile-*")}, QDir::AllEntries | QDir::System);
+    if (entries.isEmpty()) {
+        ActionReply error = ActionReply::HelperErrorReply();
+        error.setErrorDescription(QStringLiteral("No platform profile (needs kernel-spx 6.18.3-18 or later)."));
+        return error;
+    }
+    const QString base = dir.filePath(entries.constFirst());
+
+    QFile choicesFile(base + QStringLiteral("/choices"));
+    if (!choicesFile.open(QIODevice::ReadOnly)) {
+        ActionReply error = ActionReply::HelperErrorReply();
+        error.setErrorDescription(choicesFile.errorString());
+        return error;
+    }
+    const QStringList choices = QString::fromUtf8(choicesFile.readAll()).simplified().split(QLatin1Char(' '));
+    if (mode.isEmpty() || !choices.contains(mode)) {
+        ActionReply error = ActionReply::HelperErrorReply();
+        error.setErrorDescription(QStringLiteral("Unknown power mode \"%1\".").arg(mode));
+        return error;
+    }
+
+    QFile profile(base + QStringLiteral("/profile"));
+    if (!profile.open(QIODevice::WriteOnly) || profile.write(mode.toLatin1()) < 0) {
+        ActionReply error = ActionReply::HelperErrorReply();
+        error.setErrorDescription(profile.errorString());
+        return error;
+    }
+    return ActionReply::SuccessReply();
 }
 
 KAUTH_HELPER_MAIN(LAMBDA_HELPER_ID, LambdaHelper)

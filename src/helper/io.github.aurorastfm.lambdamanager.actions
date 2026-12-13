@@ -25,3 +25,9 @@ Name=Read the serial number
 Description=Authentication is required to read the device's serial number.
 Policy=yes
 PolicyInactive=no
+
+[io.github.aurorastfm.lambdamanager.setpowermode]
+Name=Change the Surface power mode
+Description=Authentication is required to change the Surface power mode.
+Policy=yes
+PolicyInactive=no

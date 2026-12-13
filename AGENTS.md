@@ -11,8 +11,10 @@ The kit's `AGENTS.md` has the hardware background; this repo is only the app.
 - C++ backends (`src/*.cpp`) are QML singletons (`QML_ELEMENT`,
   `QML_SINGLETON`) that read sysfs, `/proc`, `rpm` and `systemctl`.
 - Anything that needs root goes through the KAuth helper (`src/helper/`). Its
-  actions take **no arguments** and run fixed commands; keep it that way, so
-  the app can't be used to make the helper run something else. New actions
+  actions take **no arguments**, or an argument the helper checks against a
+  fixed list it reads itself (`setpowermode` only accepts a mode from the
+  kernel's `choices`), and run fixed commands; keep it that way, so the app
+  can't be used to make the helper run or write something else. New actions
   need an entry in the `.actions` file (polkit policy).
 - The helper reuses the kit's scripts (for example
   `/usr/libexec/surface-pro-x/surface-pro-x-audio-sleep`) instead of
