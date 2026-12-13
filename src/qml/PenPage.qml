@@ -101,11 +101,44 @@ Kirigami.ScrollablePage {
                 Kirigami.FormData.isSection: true
                 Kirigami.FormData.label: qsTr("Top button")
             }
+            Controls.TextField {
+                Kirigami.FormData.label: qsTr("Click:")
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 18
+                text: Pen.clickCommand
+                placeholderText: qsTr("Command, e.g. rnote")
+                onEditingFinished: Pen.setCommand("click", text)
+            }
+            Controls.TextField {
+                Kirigami.FormData.label: qsTr("Double click:")
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 18
+                text: Pen.doubleClickCommand
+                placeholderText: qsTr("Command, e.g. spectacle -r")
+                onEditingFinished: Pen.setCommand("doubleclick", text)
+            }
+            Controls.TextField {
+                Kirigami.FormData.label: qsTr("Press and hold:")
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 18
+                text: Pen.holdCommand
+                placeholderText: qsTr("Command, e.g. xournalpp")
+                onEditingFinished: Pen.setCommand("hold", text)
+            }
+            RowLayout {
+                Kirigami.FormData.label: qsTr("Button service:")
+                Controls.Label {
+                    text: Pen.buttonServiceRunning ? qsTr("Running") : qsTr("Not running")
+                    color: Pen.buttonServiceRunning ? Kirigami.Theme.positiveTextColor : Kirigami.Theme.neutralTextColor
+                }
+                Controls.Button {
+                    text: qsTr("Start")
+                    visible: !Pen.buttonServiceRunning
+                    onClicked: Pen.startButtonService()
+                }
+            }
             Controls.Label {
                 Layout.maximumWidth: Kirigami.Units.gridUnit * 24
                 wrapMode: Text.Wrap
                 color: Kirigami.Theme.disabledTextColor
-                text: qsTr("Coming next: choose what a click, a double click and a long press of the top button do.")
+                text: qsTr("Any command you'd type in a terminal; empty does nothing. It starts with your session, so the button works with Lambda Manager closed.")
             }
 
             Kirigami.Separator {

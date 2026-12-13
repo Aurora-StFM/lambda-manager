@@ -32,6 +32,11 @@ class Pen : public QObject
     Q_PROPERTY(bool pairing MEMBER m_pairing NOTIFY changed)
     Q_PROPERTY(QString pairingStatus MEMBER m_pairingStatus NOTIFY changed)
     Q_PROPERTY(QString lastError MEMBER m_lastError NOTIFY changed)
+    // The top button (lambda-manager-pen runs these)
+    Q_PROPERTY(QString clickCommand READ clickCommand NOTIFY commandsChanged)
+    Q_PROPERTY(QString doubleClickCommand READ doubleClickCommand NOTIFY commandsChanged)
+    Q_PROPERTY(QString holdCommand READ holdCommand NOTIFY commandsChanged)
+    Q_PROPERTY(bool buttonServiceRunning MEMBER m_buttonServiceRunning NOTIFY changed)
 
 public:
     explicit Pen(QObject *parent = nullptr);
@@ -44,8 +49,16 @@ public:
     // KDE's drawing tablet settings (pressure curve, pen buttons).
     Q_INVOKABLE void openTabletSettings();
 
+    QString clickCommand() const;
+    QString doubleClickCommand() const;
+    QString holdCommand() const;
+    // press: "click", "doubleclick" or "hold"
+    Q_INVOKABLE void setCommand(const QString &press, const QString &command);
+    Q_INVOKABLE void startButtonService();
+
 Q_SIGNALS:
     void changed();
+    void commandsChanged();
 
 private:
     static bool isPen(const BluezQt::DevicePtr &device);
@@ -67,4 +80,5 @@ private:
     bool m_pairing = false;
     QString m_pairingStatus;
     QString m_lastError;
+    bool m_buttonServiceRunning = false;
 };

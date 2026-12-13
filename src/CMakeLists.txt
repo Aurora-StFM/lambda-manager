@@ -27,6 +27,7 @@ target_compile_definitions(lambda-manager PRIVATE
     LAMBDA_VERSION="${PROJECT_VERSION}"
     LAMBDA_APP_ID="${LAMBDA_APP_ID}"
     LAMBDA_HELPER_ID="${LAMBDA_HELPER_ID}"
+    LAMBDA_LIBEXEC_DIR="${KDE_INSTALL_FULL_LIBEXECDIR}"
 )
 
 target_link_libraries(lambda-manager PRIVATE
@@ -35,6 +36,11 @@ target_link_libraries(lambda-manager PRIVATE
 )
 
 install(TARGETS lambda-manager ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+
+# --- the pen's top button (runs in the background, per user) ----------------
+add_executable(lambda-manager-pen pend/pend.cpp)
+target_link_libraries(lambda-manager-pen PRIVATE Qt6::Core)
+install(TARGETS lambda-manager-pen DESTINATION ${KDE_INSTALL_LIBEXECDIR})
 
 # --- the root helper (KAuth) -------------------------------------------------
 # Runs as root on demand, started by D-Bus; polkit asks for the password.

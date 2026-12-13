@@ -1,0 +1,5 @@
+# Lambda Manager: give the logged-in user access to the Surface pen's top
+# button (a Bluetooth keyboard that only sends Win+F18/F19/F20), so
+# lambda-manager-pen can run the commands set in Lambda Manager's Pen page.
+# Only this device; other keyboards stay with the desktop.
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Surface*Pen*Keyboard", TAG+="uaccess"

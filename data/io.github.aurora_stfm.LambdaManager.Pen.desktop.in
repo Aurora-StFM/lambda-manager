@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lambda Manager pen buttons
+Comment=Runs the commands set for the Surface pen's top button
+Exec=@KDE_INSTALL_FULL_LIBEXECDIR@/lambda-manager-pen
+Icon=io.github.aurora_stfm.LambdaManager
+Terminal=false
+NoDisplay=true
+X-KDE-autostart-phase=2

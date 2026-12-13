@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 cmake_minimum_required(VERSION 3.20)
 
-project(lambda-manager VERSION 0.3.0 LANGUAGES CXX)
+project(lambda-manager VERSION 0.4.0 LANGUAGES CXX)
 
 set(QT_MIN_VERSION 6.6.0)
 set(KF_MIN_VERSION 6.0.0)
@@ -31,5 +31,12 @@ add_subdirectory(src)
 install(FILES data/${LAMBDA_APP_ID}.desktop DESTINATION ${KDE_INSTALL_APPDIR})
 install(FILES data/${LAMBDA_APP_ID}.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
 install(FILES data/icons/${LAMBDA_APP_ID}.svg DESTINATION ${KDE_INSTALL_ICONDIR}/hicolor/scalable/apps)
+
+# The pen's top button: started with the session, and access to the pen's
+# keyboard device for the logged-in user.
+configure_file(data/${LAMBDA_APP_ID}.Pen.desktop.in ${CMAKE_CURRENT_BINARY_DIR}/${LAMBDA_APP_ID}.Pen.desktop @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${LAMBDA_APP_ID}.Pen.desktop DESTINATION ${KDE_INSTALL_AUTOSTARTDIR})
+set(LAMBDA_UDEV_RULES_DIR "lib/udev/rules.d" CACHE STRING "udev rules directory, relative to the prefix")
+install(FILES data/70-lambda-manager-pen.rules DESTINATION ${LAMBDA_UDEV_RULES_DIR})
 
 feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)

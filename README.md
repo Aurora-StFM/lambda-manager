@@ -6,14 +6,14 @@ Settings and status for the **Microsoft Surface Pro X** on Linux, in the spirit
 of the Surface app on Windows. Made for KDE Plasma (Qt 6 and Kirigami) and the
 [Surface Pro X Fedora kit](https://github.com/Aurora-StFM/surface-pro-x-fedora).
 
-## What it does (0.3)
+## What it does (0.4)
 
 | Page | |
 |---|---|
 | **Device** | Model, SKU, SQ1/SQ2 and clocks, memory, serial number (on request), UEFI and embedded controller firmware, kernel and kit package versions. "Copy details" puts it all on the clipboard for bug reports. |
 | **Battery** | Charge, charging or discharging power, time left, health (capacity compared with new) and charge cycles. |
 | **Performance** | KDE's power profile, the Surface's own power mode (the embedded controller's setting that Windows' power slider changes), and live CPU and GPU clocks and temperature. |
-| **Pen** | The Surface pen over Bluetooth: connected or asleep, battery, pairing (hold the top button until the light flashes white) and forgetting; a shortcut to KDE's drawing tablet settings for pressure and the side button. |
+| **Pen** | The Surface pen over Bluetooth: connected or asleep, battery, pairing (hold the top button until the light flashes white) and forgetting; commands for the top button's click, double click and press-and-hold (run by `lambda-manager-pen`, which starts with the session); a shortcut to KDE's drawing tablet settings for pressure and the side button. |
 | **Kit controls** | State of the audio DSP, the sensors and touch/pen, with a button to start or restart each. |
 
 The restart buttons need root. They go through a small helper program
@@ -21,8 +21,8 @@ The restart buttons need root. They go through a small helper program
 actions; polkit asks for your password the first time in a session. Reading the
 serial number goes through the same helper without a password.
 
-Planned: power profiles made for this Surface, top-button commands and
-touch-to-pair for the pen, display colour profiles, audio presets. See the kit's
+Planned: power profiles made for this Surface, touch-to-pair for the pen, display
+colour profiles, audio presets. See the kit's
 [roadmap](https://github.com/Aurora-StFM/surface-pro-x-fedora/blob/main/docs/Roadmap.md).
 
 ## Building
@@ -54,6 +54,7 @@ src/kitcontrols.*         Kit controls page data and restart actions
 src/sysfs.*               reading /sys and running short commands
 src/qml/                  the pages (Kirigami)
 src/helper/               the root helper and its polkit actions
+src/pend/                 lambda-manager-pen: runs the pen top-button commands
 data/                     desktop entry, AppStream metadata, icon
 ```
 

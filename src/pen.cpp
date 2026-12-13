@@ -4,6 +4,11 @@
 
 #include <QProcess>
 #include <QRegularExpression>
+#include <QSettings>
+
+#include "sysfs.h"
+
+#include <unistd.h>
 
 #include <BluezQt/Adapter>
 #include <BluezQt/Battery>
@@ -81,6 +86,8 @@ void Pen::update()
     m_connected = m_found && m_device->isConnected();
     const BatteryPtr battery = m_found ? m_device->battery() : BatteryPtr();
     m_battery = battery ? battery->percentage() : -1;
+
+    m_buttonServiceRunning = !Sysfs::run(QStringLiteral("pgrep"), {QStringLiteral("-u"), QString::number(getuid()), QStringLiteral("-f"), QStringLiteral("lambda-manager-pen")}).isEmpty();
 
     Q_EMIT changed();
 }
@@ -170,4 +177,47 @@ void Pen::forget()
 void Pen::openTabletSettings()
 {
     QProcess::startDetached(QStringLiteral("systemsettings"), {QStringLiteral("kcm_tablet")});
+}
+
+namespace
+{
+// Shared with lambda-manager-pen: ~/.config/lambda-manager/lambda-manager.conf
+QString penSetting(const QString &key)
+{
+    const QSettings settings(QStringLiteral("lambda-manager"), QStringLiteral("lambda-manager"));
+    return settings.value(QStringLiteral("Pen/") + key).toString();
+}
+}
+
+QString Pen::clickCommand() const
+{
+    return penSetting(QStringLiteral("click"));
+}
+
+QString Pen::doubleClickCommand() const
+{
+    return penSetting(QStringLiteral("doubleclick"));
+}
+
+QString Pen::holdCommand() const
+{
+    return penSetting(QStringLiteral("hold"));
+}
+
+void Pen::setCommand(const QString &press, const QString &command)
+{
+    static const QStringList presses = {QStringLiteral("click"), QStringLiteral("doubleclick"), QStringLiteral("hold")};
+    if (!presses.contains(press)) {
+        return;
+    }
+    QSettings settings(QStringLiteral("lambda-manager"), QStringLiteral("lambda-manager"));
+    settings.setValue(QStringLiteral("Pen/") + press, command.trimmed());
+    settings.sync();
+    Q_EMIT commandsChanged();
+}
+
+void Pen::startButtonService()
+{
+    QProcess::startDetached(QStringLiteral(LAMBDA_LIBEXEC_DIR "/lambda-manager-pen"), {});
+    QTimer::singleShot(1000, this, &Pen::update);
 }
