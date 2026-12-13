@@ -16,12 +16,12 @@
   </radialGradient>
 </defs>
 <ellipse cx="1118" cy="1530" rx="960" ry="60" fill="url(#floor)"/>
-<rect x="360" y="116" width="1506" height="90" rx="14" fill="#262b35" stroke="#4b5468" stroke-width="5"/>
-<rect x="940" y="116" width="80" height="18" rx="6" fill="#4a5163"/>
-<rect x="1210" y="116" width="80" height="18" rx="6" fill="#4a5163"/>
+<rect x="360" y="140" width="1506" height="46" rx="12" fill="#262b35" stroke="#4b5468" stroke-width="5"/>
+<rect x="940" y="140" width="80" height="12" rx="5" fill="#4a5163"/>
+<rect x="1210" y="140" width="80" height="12" rx="5" fill="#4a5163"/>
 <rect x="196" y="210" width="1844" height="1312" rx="44" fill="url(#fabric)" stroke="#4b5468" stroke-width="5"/>
-<rect x="363" y="190" width="1500" height="30" fill="url(#fabric)"/>
-<rect x="660" y="198" width="880" height="94" rx="47" fill="#2b3240" stroke="#1f242e" stroke-width="4"/>
+<rect x="363" y="182" width="1500" height="38" fill="url(#fabric)"/>
+<rect x="660" y="222" width="880" height="60" rx="30" fill="#2b3240" stroke="#1f242e" stroke-width="4"/>
 <rect x="228" y="226" width="372" height="58" rx="29" fill="#2f3645" stroke="#232834" stroke-width="3"/>
 <rect x="1624" y="226" width="388" height="58" rx="29" fill="#2f3645" stroke="#232834" stroke-width="3"/>
 <rect x="230" y="318" width="1772" height="678" rx="20" fill="#2b3241"/>

@@ -22,12 +22,10 @@
   </radialGradient>
 </defs>
 <ellipse cx="1180" cy="1268" rx="1000" ry="90" fill="url(#floor)"/>
-<polygon points="1864,860 2116,1196 1734,1192" fill="url(#stand)" stroke="#3e4147" stroke-width="6" stroke-linejoin="round"/>
-<polygon points="1734,1192 2116,1196 2112,1204 1736,1200" fill="#2a2c30"/>
-<polygon points="2080,270 2096,284 1642,1452 1628,1442" fill="#26282c" stroke="#3e4147" stroke-width="5" stroke-linejoin="round"/>
-<polygon points="704,266 2080,270 1628,1442 236,1202" fill="#0c0c0d" stroke="#0c0c0d" stroke-width="34" stroke-linejoin="round"/>
-<polygon points="704,266 2080,270 1628,1442 236,1202" fill="none" stroke="#3e4147" stroke-width="5" stroke-linejoin="round"/>
-<polygon points="712,316 2024,324 1580,1378 282,1164" fill="url(#screen)"/>
-<polygon points="712,316 2024,324 1580,1378 282,1164" fill="url(#sheen)"/>
-<circle cx="1372" cy="290" r="5" fill="#2a2d33"/>
+<path d="M1858.4,865.3 Q1862,856 1868.0,864.0 L2107.6,1184.8 Q2116,1196 2102.1,1194.3 L1752.0,1150.5 Q1748,1150 1749.4,1146.3 Z" fill="url(#stand)" stroke="#3e4147" stroke-width="6" stroke-linejoin="round"/>
+<path d="M688.9,296.1 Q709.5,255.0 755.5,255.1 L2074.7,259.0 Q2120.7,259.1 2104.1,302.0 L1671.4,1424.2 Q1654.8,1467.1 1609.5,1459.3 L271.9,1228.7 Q226.6,1220.9 247.2,1179.8 Z" fill="#26282c" stroke="#3e4147" stroke-width="5"/>
+<path d="M672.9,290.1 Q693.5,249.0 739.5,249.1 L2058.7,253.0 Q2104.7,253.1 2088.1,296.0 L1655.4,1418.2 Q1638.8,1461.1 1593.5,1453.3 L255.9,1222.7 Q210.6,1214.9 231.2,1173.8 Z" fill="#0c0c0d" stroke="#3e4147" stroke-width="5"/>
+<path d="M679.2,340.2 Q682.8,333.0 690.8,333.0 L2032.2,336.9 Q2040.2,336.9 2037.3,344.4 L1645.3,1360.9 Q1642.4,1368.4 1634.5,1367.0 L290.3,1135.3 Q282.4,1133.9 286.0,1126.7 Z" fill="url(#screen)"/>
+<path d="M679.2,340.2 Q682.8,333.0 690.8,333.0 L2032.2,336.9 Q2040.2,336.9 2037.3,344.4 L1645.3,1360.9 Q1642.4,1368.4 1634.5,1367.0 L290.3,1135.3 Q282.4,1133.9 286.0,1126.7 Z" fill="url(#sheen)"/>
+<circle cx="1380" cy="293" r="5" fill="#2a2d33"/>
 </svg>
