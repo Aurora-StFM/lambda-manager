@@ -3,6 +3,8 @@
 #include "deviceinfo.h"
 #include "sysfs.h"
 
+#include <cmath>
+
 #include <QClipboard>
 #include <QGuiApplication>
 #include <QRegularExpression>
@@ -65,8 +67,11 @@ void DeviceInfo::refresh()
     static const QRegularExpression memRe(QStringLiteral("^MemTotal:\\s+(\\d+) kB"), QRegularExpression::MultilineOption);
     const auto mem = memRe.match(meminfo);
     if (mem.hasMatch()) {
-        // MemTotal is a little below the installed RAM; round to whole GB.
-        m_memory = QStringLiteral("%1 GB").arg(qRound(mem.captured(1).toDouble() / 1024 / 1024));
+        // MemTotal leaves out what firmware and the DSPs reserve, so it's a
+        // little below the installed RAM (15.2 GiB on a 16 GB Surface):
+        // round up to the next whole 4 GB, as the RAM comes in 8 or 16 GB.
+        const double gib = mem.captured(1).toDouble() / 1024 / 1024;
+        m_memory = QStringLiteral("%1 GB").arg(int(std::ceil(gib / 4)) * 4);
     }
 
     // The EC (SAM) reports its firmware version on its serial device.

@@ -62,8 +62,16 @@ Kirigami.ScrollablePage {
                 text: Battery.chargerConnected ? qsTr("Connected") : qsTr("Not connected")
             }
             Controls.Label {
+                // Only while the battery charges or discharges; when it's
+                // full on the charger, the charger powers the Surface.
                 Kirigami.FormData.label: Battery.charging ? qsTr("Charging at:") : qsTr("Using:")
                 text: qsTr("%1 W").arg(Battery.powerW.toFixed(1))
+                visible: Battery.charging || Battery.status === "Discharging"
+            }
+            Controls.Label {
+                Kirigami.FormData.label: qsTr("Power:")
+                text: Battery.status === "Full" ? qsTr("From the charger (battery full)") : qsTr("From the charger (battery not charging)")
+                visible: Battery.chargerConnected && !Battery.charging && Battery.status !== "Discharging"
             }
             Controls.Label {
                 Kirigami.FormData.label: qsTr("Energy:")
