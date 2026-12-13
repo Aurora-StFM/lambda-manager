@@ -13,12 +13,14 @@ qt_add_qml_module(lambda-manager
         qml/KitPage.qml
         qml/StatusCard.qml
         qml/PerformancePage.qml
+        qml/PenPage.qml
     SOURCES
         sysfs.cpp sysfs.h
         deviceinfo.cpp deviceinfo.h
         battery.cpp battery.h
         kitcontrols.cpp kitcontrols.h
         performance.cpp performance.h
+        pen.cpp pen.h
 )
 
 target_compile_definitions(lambda-manager PRIVATE
@@ -29,7 +31,7 @@ target_compile_definitions(lambda-manager PRIVATE
 
 target_link_libraries(lambda-manager PRIVATE
     Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::DBus
-    KF6::CoreAddons KF6::AuthCore
+    KF6::CoreAddons KF6::AuthCore KF6::BluezQt
 )
 
 install(TARGETS lambda-manager ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})

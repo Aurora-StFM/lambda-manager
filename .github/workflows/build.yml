@@ -14,7 +14,7 @@ jobs:
         run: >
           dnf -y install git cmake ninja-build gcc-c++ extra-cmake-modules
           qt6-qtbase-devel qt6-qtdeclarative-devel
-          kf6-kirigami-devel kf6-kcoreaddons-devel kf6-kauth-devel
+          kf6-kirigami-devel kf6-kcoreaddons-devel kf6-kauth-devel kf6-bluez-qt-devel
           desktop-file-utils libappstream-glib
       - uses: actions/checkout@v4
       - name: Configure

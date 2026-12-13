@@ -54,6 +54,12 @@ Kirigami.ApplicationWindow {
                 onTriggered: root.show("performance", performancePage)
             },
             Kirigami.Action {
+                text: qsTr("Pen")
+                icon.name: "draw-freehand"
+                checked: root.section === "pen"
+                onTriggered: root.show("pen", penPage)
+            },
+            Kirigami.Action {
                 text: qsTr("Kit controls")
                 icon.name: "configure"
                 checked: root.section === "kit"
@@ -75,6 +81,10 @@ Kirigami.ApplicationWindow {
     Component {
         id: performancePage
         PerformancePage {}
+    }
+    Component {
+        id: penPage
+        PenPage {}
     }
     Component {
         id: kitPage
