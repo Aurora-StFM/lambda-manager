@@ -74,9 +74,10 @@ void DeviceInfo::refresh()
         m_memory = QStringLiteral("%1 GB").arg(int(std::ceil(gib / 4)) * 4);
     }
 
-    // The EC (SAM) reports its firmware version on its serial device.
+    // The EC (SAM) reports its firmware version in the "sam" attribute
+    // group of its serial device (.../serial1-0/sam/firmware_version).
     for (const QString &dev : Sysfs::glob(QStringLiteral("/sys/bus/serial/devices/*"))) {
-        const QString v = Sysfs::read(dev + QStringLiteral("/firmware_version"));
+        const QString v = Sysfs::read(dev + QStringLiteral("/sam/firmware_version"));
         if (!v.isEmpty()) {
             m_ecFirmware = v;
             break;
