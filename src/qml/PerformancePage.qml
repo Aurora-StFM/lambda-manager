@@ -7,6 +7,8 @@ import org.kde.kirigami as Kirigami
 import LambdaManager
 
 Kirigami.ScrollablePage {
+    id: page
+
     title: qsTr("Performance")
 
     // Names as in KDE (power profiles) and in Windows' power slider (the
@@ -46,7 +48,7 @@ Kirigami.ScrollablePage {
                 delegate: Controls.RadioButton {
                     required property string modelData
                     Kirigami.FormData.label: modelData === "power-saver" ? qsTr("Profile:") : ""
-                    text: profileNames[modelData]
+                    text: page.profileNames[modelData]
                     checked: Performance.powerProfile === modelData
                     enabled: Performance.profilesAvailable
                     onToggled: if (checked) Performance.setPowerProfile(modelData)
@@ -71,7 +73,7 @@ Kirigami.ScrollablePage {
                     required property string modelData
                     required property int index
                     Kirigami.FormData.label: index === 0 ? qsTr("Mode:") : ""
-                    text: modeNames[modelData] || modelData
+                    text: page.modeNames[modelData] || modelData
                     checked: Performance.mode === modelData
                     enabled: !Performance.busy
                     onToggled: if (checked) Performance.setMode(modelData)
