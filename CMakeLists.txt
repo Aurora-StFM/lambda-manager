@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+cmake_minimum_required(VERSION 3.20)
+
+project(lambda-manager VERSION 0.1.0 LANGUAGES CXX)
+
+set(QT_MIN_VERSION 6.6.0)
+set(KF_MIN_VERSION 6.0.0)
+
+find_package(ECM ${KF_MIN_VERSION} REQUIRED NO_MODULE)
+set(CMAKE_MODULE_PATH ${ECM_MODULE_PATH})
+
+include(KDEInstallDirs)
+include(KDECMakeSettings)
+include(KDECompilerSettings NO_POLICY_SCOPE)
+include(FeatureSummary)
+
+find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Core Gui Widgets Qml Quick QuickControls2)
+find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS CoreAddons Auth Kirigami)
+
+qt_policy(SET QTP0001 NEW)
+
+# Reverse-DNS ids: the app (desktop file, icon) and the root helper (D-Bus
+# name and polkit action prefix; D-Bus names can't contain "-").
+set(LAMBDA_APP_ID "io.github.aurora_stfm.LambdaManager")
+set(LAMBDA_HELPER_ID "io.github.aurora_stfm.lambdamanager")
+
+add_subdirectory(src)
+
+install(FILES data/${LAMBDA_APP_ID}.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+install(FILES data/${LAMBDA_APP_ID}.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
+install(FILES data/icons/${LAMBDA_APP_ID}.svg DESTINATION ${KDE_INSTALL_ICONDIR}/hicolor/scalable/apps)
+
+feature_summary(WHAT ALL FATAL_ON_MISSING_REQUIRED_PACKAGES)

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lambda Manager
+GenericName=Surface Pro X settings
+Comment=Device information, battery health and controls for the Surface Pro X
+Exec=lambda-manager
+Icon=io.github.aurora_stfm.LambdaManager
+Terminal=false
+Categories=Qt;KDE;Settings;HardwareSettings;
+Keywords=Surface;Pro X;battery;audio;sensors;touch;pen;

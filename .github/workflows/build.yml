@@ -1,0 +1,33 @@
+# Compile check on Fedora (the kit's target), on every push.
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  fedora:
+    runs-on: ubuntu-latest
+    container: registry.fedoraproject.org/fedora:44
+    steps:
+      - name: Install build dependencies
+        run: >
+          dnf -y install git cmake ninja-build gcc-c++ extra-cmake-modules
+          qt6-qtbase-devel qt6-qtdeclarative-devel
+          kf6-kirigami-devel kf6-kcoreaddons-devel kf6-kauth-devel
+          desktop-file-utils libappstream-glib
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=RelWithDebInfo
+      - name: Build
+        run: cmake --build build
+      - name: Install into a staging directory
+        run: DESTDIR=$PWD/stage cmake --install build && find stage -type f | sort
+      - name: Validate desktop file and metadata
+        run: |
+          desktop-file-validate data/*.desktop
+          appstream-util validate-relax --nonet data/*.metainfo.xml
+      - name: Lint QML
+        run: |
+          qmllint=$(command -v qmllint-qt6 || ls /usr/lib64/qt6/bin/qmllint 2>/dev/null || true)
+          [ -n "$qmllint" ] && "$qmllint" -I build/src src/qml/*.qml || echo "qmllint not found, skipped"

@@ -1,0 +1,61 @@
+# Lambda Manager
+
+<img src="data/icons/io.github.aurora_stfm.LambdaManager.svg" width="96" align="right" alt="A Surface Pro X seen from the side with its kickstand out, forming a λ">
+
+Settings and status for the **Microsoft Surface Pro X** on Linux, in the spirit
+of the Surface app on Windows. Made for KDE Plasma (Qt 6 and Kirigami) and the
+[Surface Pro X Fedora kit](https://github.com/Aurora-StFM/surface-pro-x-fedora).
+
+## What it does (0.1)
+
+| Page | |
+|---|---|
+| **Device** | Model, SKU, SQ1/SQ2 and clocks, memory, serial number (on request), UEFI and embedded controller firmware, kernel and kit package versions. "Copy details" puts it all on the clipboard for bug reports. |
+| **Battery** | Charge, charging or discharging power, time left, health (capacity compared with new) and charge cycles. |
+| **Kit controls** | State of the audio DSP, the sensors and touch/pen, with a button to start or restart each. |
+
+The restart buttons need root. They go through a small helper program
+(KAuth), which runs as root only when needed and only ever does those few fixed
+actions; polkit asks for your password the first time in a session. Reading the
+serial number goes through the same helper without a password.
+
+Planned: performance (power mode), pen (pairing, battery, top-button
+commands), display colour profiles, audio presets. See the kit's
+[roadmap](https://github.com/Aurora-StFM/surface-pro-x-fedora/blob/main/docs/Roadmap.md).
+
+## Building
+
+On Fedora:
+
+```bash
+sudo dnf install cmake ninja-build gcc-c++ extra-cmake-modules \
+    qt6-qtbase-devel qt6-qtdeclarative-devel \
+    kf6-kirigami-devel kf6-kcoreaddons-devel kf6-kauth-devel
+git clone https://github.com/Aurora-StFM/lambda-manager
+cd lambda-manager
+cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr
+cmake --build build
+sudo cmake --install build
+```
+
+`cmake --install` is needed even for testing: the root helper only works once
+its D-Bus and polkit files are installed. The app shows up as **Lambda
+Manager** in the launcher, or run `lambda-manager`.
+
+## Layout
+
+```
+src/main.cpp              starts the Qt Quick app
+src/deviceinfo.*          Device page data
+src/battery.*             Battery page data (refreshes every 5 s)
+src/kitcontrols.*         Kit controls page data and restart actions
+src/sysfs.*               reading /sys and running short commands
+src/qml/                  the pages (Kirigami)
+src/helper/               the root helper and its polkit actions
+data/                     desktop entry, AppStream metadata, icon
+tools/make_icon.py        generates the icon (a 3D model, projected)
+```
+
+## License
+
+GPL-3.0-or-later.

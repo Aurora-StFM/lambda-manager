@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>io.github.aurora_stfm.LambdaManager</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Lambda Manager</name>
+  <summary>Settings and status for the Surface Pro X</summary>
+  <description>
+    <p>
+      Lambda Manager is to the Surface Pro X on Linux what the Surface app is on
+      Windows: device and firmware information, battery health, and controls for
+      the parts of the Surface Pro X Fedora kit that sometimes need a restart.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.aurora_stfm.LambdaManager.desktop</launchable>
+  <url type="homepage">https://github.com/Aurora-StFM/lambda-manager</url>
+  <developer id="io.github.aurora_stfm">
+    <name>Aurora-StFM</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-13"/>
+  </releases>
+</component>
