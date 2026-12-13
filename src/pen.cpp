@@ -27,12 +27,12 @@ Pen::Pen(QObject *parent)
         finishPairing({}, tr("No pen showed up. Hold the top button until the light flashes white, then try again."));
     });
 
-    auto update = [this] {
+    auto refresh = [this] {
         Pen::update();
     };
-    connect(m_manager, &Manager::operationalChanged, this, update);
-    connect(m_manager, &Manager::usableAdapterChanged, this, update);
-    connect(m_manager, &Manager::deviceRemoved, this, update);
+    connect(m_manager, &Manager::operationalChanged, this, refresh);
+    connect(m_manager, &Manager::usableAdapterChanged, this, refresh);
+    connect(m_manager, &Manager::deviceRemoved, this, refresh);
     connect(m_manager, &Manager::deviceAdded, this, [this](const DevicePtr &device) {
         tryPair(device);
         Pen::update();
@@ -47,7 +47,7 @@ Pen::Pen(QObject *parent)
         if (job->error()) {
             m_lastError = tr("Bluetooth isn't available: %1").arg(job->errorText());
         }
-        update();
+        Pen::update();
         m_poll.start();
     });
     job->start();
