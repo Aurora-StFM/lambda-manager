@@ -61,21 +61,23 @@ Kirigami.ScrollablePage {
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }
-                    Controls.Label {
-                        visible: Pen.found && Pen.battery < 0 && Pen.lastBattery >= 0
-                        text: qsTr("Last reported: %1 % (%2)").arg(Pen.lastBattery).arg(Pen.lastBatteryAge)
-                        color: Kirigami.Theme.disabledTextColor
-                    }
+                    // Shown all the time: the live level while connected, otherwise
+                    // the last level the pen reported, dimmed and with its age.
                     RowLayout {
-                        visible: Pen.found && Pen.battery >= 0
+                        readonly property bool live: Pen.battery >= 0
+                        readonly property int level: live ? Pen.battery : Pen.lastBattery
+                        visible: Pen.found && level >= 0
                         Controls.ProgressBar {
                             from: 0
                             to: 100
-                            value: Pen.battery
+                            value: parent.level
+                            opacity: parent.live ? 1 : 0.5
                             Layout.preferredWidth: Kirigami.Units.gridUnit * 10
                         }
                         Controls.Label {
-                            text: qsTr("%1 %").arg(Pen.battery)
+                            text: parent.live ? qsTr("%1 %").arg(parent.level)
+                                              : qsTr("%1 % (%2)").arg(parent.level).arg(Pen.lastBatteryAge)
+                            color: parent.live ? Kirigami.Theme.textColor : Kirigami.Theme.disabledTextColor
                         }
                     }
                 }

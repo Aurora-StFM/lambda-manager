@@ -75,10 +75,15 @@ Kirigami.ScrollablePage {
                                 from: 0
                                 to: 100
                                 value: card.modelData.battery
+                                opacity: card.modelData.batteryNote.length > 0 ? 0.5 : 1
                                 Layout.preferredWidth: Kirigami.Units.gridUnit * 8
                             }
                             Controls.Label {
-                                text: qsTr("%1 %").arg(card.modelData.battery)
+                                text: card.modelData.batteryNote.length > 0
+                                      ? qsTr("%1 % (%2)").arg(card.modelData.battery).arg(card.modelData.batteryNote)
+                                      : qsTr("%1 %").arg(card.modelData.battery)
+                                color: card.modelData.batteryNote.length > 0 ? Kirigami.Theme.disabledTextColor
+                                                                              : Kirigami.Theme.textColor
                             }
                         }
 

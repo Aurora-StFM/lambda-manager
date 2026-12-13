@@ -133,6 +133,7 @@ QVariantMap Accessories::coverItem() const
         {QStringLiteral("ok"), attached},
         {QStringLiteral("image"), QStringLiteral("cover")},
         {QStringLiteral("battery"), -1},
+        {QStringLiteral("batteryNote"), QString()},
         {QStringLiteral("details"), details},
     };
 }
@@ -205,10 +206,12 @@ QVariantMap Accessories::bluetoothItem(const DevicePtr &device)
     add(tr("Hardware revision"), stored("hardware"));
     add(tr("Software revision"), stored("software"));
     add(tr("Bluetooth address"), device->address());
+    // While the pen sleeps, show the last level it reported, marked as such.
+    QString batteryNote;
     if (level < 0 && pen) {
-        const int last = settings.value(QStringLiteral("Pen/lastBattery"), -1).toInt();
-        if (last >= 0) {
-            add(tr("Battery"), tr("%1 % when last connected").arg(last));
+        level = settings.value(QStringLiteral("Pen/lastBattery"), -1).toInt();
+        if (level >= 0) {
+            batteryNote = tr("last reported");
         }
     }
 
@@ -220,6 +223,7 @@ QVariantMap Accessories::bluetoothItem(const DevicePtr &device)
         {QStringLiteral("image"), pen ? QStringLiteral("pen") : QString()},
         {QStringLiteral("icon"), device->icon().isEmpty() ? QStringLiteral("preferences-system-bluetooth") : device->icon()},
         {QStringLiteral("battery"), level},
+        {QStringLiteral("batteryNote"), batteryNote},
         {QStringLiteral("details"), details},
     };
 }
