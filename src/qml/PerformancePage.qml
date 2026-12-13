@@ -25,6 +25,16 @@ Kirigami.ScrollablePage {
         "performance": qsTr("Best performance")
     })
 
+    // One group per section: radio buttons with the same parent are
+    // otherwise one exclusive group, and the profile and the mode kept
+    // unchecking each other.
+    Controls.ButtonGroup {
+        id: profileGroup
+    }
+    Controls.ButtonGroup {
+        id: modeGroup
+    }
+
     ColumnLayout {
         spacing: Kirigami.Units.largeSpacing
 
@@ -48,10 +58,16 @@ Kirigami.ScrollablePage {
                 delegate: Controls.RadioButton {
                     required property string modelData
                     Kirigami.FormData.label: modelData === "power-saver" ? qsTr("Profile:") : ""
+                    Controls.ButtonGroup.group: profileGroup
                     text: page.profileNames[modelData]
                     checked: Performance.powerProfile === modelData
                     enabled: Performance.profilesAvailable
-                    onToggled: if (checked) Performance.setPowerProfile(modelData)
+                    // A click sets "checked" by hand, which drops the binding
+                    // above: switch, then bind it to the real state again.
+                    onClicked: {
+                        Performance.setPowerProfile(modelData);
+                        checked = Qt.binding(() => Performance.powerProfile === modelData);
+                    }
                 }
             }
             Controls.Label {
@@ -73,10 +89,14 @@ Kirigami.ScrollablePage {
                     required property string modelData
                     required property int index
                     Kirigami.FormData.label: index === 0 ? qsTr("Mode:") : ""
+                    Controls.ButtonGroup.group: modeGroup
                     text: page.modeNames[modelData] || modelData
                     checked: Performance.mode === modelData
                     enabled: !Performance.busy
-                    onToggled: if (checked) Performance.setMode(modelData)
+                    onClicked: {
+                        Performance.setMode(modelData);
+                        checked = Qt.binding(() => Performance.mode === modelData);
+                    }
                 }
             }
             Controls.Label {
