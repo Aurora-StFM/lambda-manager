@@ -61,6 +61,11 @@ Kirigami.ScrollablePage {
                         wrapMode: Text.Wrap
                         Layout.fillWidth: true
                     }
+                    Controls.Label {
+                        visible: Pen.found && Pen.battery < 0 && Pen.lastBattery >= 0
+                        text: qsTr("Last reported: %1 % (%2)").arg(Pen.lastBattery).arg(Pen.lastBatteryAge)
+                        color: Kirigami.Theme.disabledTextColor
+                    }
                     RowLayout {
                         visible: Pen.found && Pen.battery >= 0
                         Controls.ProgressBar {

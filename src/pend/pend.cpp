@@ -11,6 +11,11 @@
 // one device.
 
 #include <QCoreApplication>
+#include <QDBusConnection>
+#include <QDBusMessage>
+#include <QDBusReply>
+#include <QDBusVariant>
+#include <QDateTime>
 #include <QDir>
 #include <QFile>
 #include <QFileSystemWatcher>
@@ -29,10 +34,15 @@
 
 namespace
 {
+QString readFile(const QString &path)
+{
+    QFile f(path);
+    return f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()).trimmed() : QString();
+}
+
 QString readName(const QString &eventDir)
 {
-    QFile f(eventDir + QStringLiteral("/device/name"));
-    return f.open(QIODevice::ReadOnly) ? QString::fromUtf8(f.readAll()).trimmed() : QString();
+    return readFile(eventDir + QStringLiteral("/device/name"));
 }
 }
 
@@ -89,6 +99,16 @@ private:
             m_notifier = new QSocketNotifier(fd, QSocketNotifier::Read, this);
             connect(m_notifier, &QSocketNotifier::activated, this, &PenButtons::readEvents);
             qInfo("listening to %s (%s)", node.constData(), qPrintable(readName(sys.filePath(event))));
+
+            // The pen only reports its battery while connected: note it for
+            // Lambda Manager's Pen page. BlueZ reads it shortly after the
+            // connection, so ask after a moment, and again a bit later.
+            const QString address = readFile(sys.filePath(event) + QStringLiteral("/device/uniq"));
+            for (int ms : {3000, 8000}) {
+                QTimer::singleShot(ms, this, [address] {
+                    recordBattery(address);
+                });
+            }
             return;
         }
     }
@@ -133,6 +153,27 @@ private:
         ::close(m_fd);
         m_fd = -1;
         qInfo("pen disconnected");
+    }
+
+    static void recordBattery(const QString &address)
+    {
+        if (address.isEmpty()) {
+            return;
+        }
+        // BlueZ object path: /org/bluez/hci0/dev_FA_5B_76_C7_64_B8
+        const QString path = QStringLiteral("/org/bluez/hci0/dev_") + address.toUpper().replace(QLatin1Char(':'), QLatin1Char('_'));
+        QDBusMessage get = QDBusMessage::createMethodCall(QStringLiteral("org.bluez"), path, QStringLiteral("org.freedesktop.DBus.Properties"),
+                                                          QStringLiteral("Get"));
+        get << QStringLiteral("org.bluez.Battery1") << QStringLiteral("Percentage");
+        const QDBusReply<QDBusVariant> reply = QDBusConnection::systemBus().call(get, QDBus::Block, 2000);
+        if (!reply.isValid()) {
+            return;
+        }
+        const int percent = reply.value().variant().toInt();
+        QSettings settings(QStringLiteral("lambda-manager"), QStringLiteral("lambda-manager"));
+        settings.setValue(QStringLiteral("Pen/lastBattery"), percent);
+        settings.setValue(QStringLiteral("Pen/lastBatteryTime"), QDateTime::currentDateTimeUtc().toString(Qt::ISODate));
+        qInfo("pen battery: %d %%", percent);
     }
 
     static void run(const QString &press)

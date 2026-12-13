@@ -39,7 +39,7 @@ install(TARGETS lambda-manager ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 
 # --- the pen's top button (runs in the background, per user) ----------------
 add_executable(lambda-manager-pen pend/pend.cpp)
-target_link_libraries(lambda-manager-pen PRIVATE Qt6::Core)
+target_link_libraries(lambda-manager-pen PRIVATE Qt6::Core Qt6::DBus)
 install(TARGETS lambda-manager-pen DESTINATION ${KDE_INSTALL_LIBEXECDIR})
 
 # --- the root helper (KAuth) -------------------------------------------------

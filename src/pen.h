@@ -29,6 +29,10 @@ class Pen : public QObject
     Q_PROPERTY(bool connected MEMBER m_connected NOTIFY changed)
     // 0-100, or -1 while the pen doesn't report it (asleep, not connected)
     Q_PROPERTY(int battery MEMBER m_battery NOTIFY changed)
+    // The last level the pen reported, and how long ago ("12 minutes ago"),
+    // for while it sleeps; -1 / empty if never seen.
+    Q_PROPERTY(int lastBattery MEMBER m_lastBattery NOTIFY changed)
+    Q_PROPERTY(QString lastBatteryAge MEMBER m_lastBatteryAge NOTIFY changed)
     Q_PROPERTY(bool pairing MEMBER m_pairing NOTIFY changed)
     Q_PROPERTY(QString pairingStatus MEMBER m_pairingStatus NOTIFY changed)
     Q_PROPERTY(QString lastError MEMBER m_lastError NOTIFY changed)
@@ -77,6 +81,8 @@ private:
     QString m_name, m_address;
     bool m_connected = false;
     int m_battery = -1;
+    int m_lastBattery = -1;
+    QString m_lastBatteryAge;
     bool m_pairing = false;
     QString m_pairingStatus;
     QString m_lastError;

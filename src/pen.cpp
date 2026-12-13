@@ -2,6 +2,8 @@
 
 #include "pen.h"
 
+#include <QDateTime>
+#include <QLocale>
 #include <QProcess>
 #include <QRegularExpression>
 #include <QSettings>
@@ -86,6 +88,29 @@ void Pen::update()
     m_connected = m_found && m_device->isConnected();
     const BatteryPtr battery = m_found ? m_device->battery() : BatteryPtr();
     m_battery = battery ? battery->percentage() : -1;
+
+    // Last reported level: written here and by lambda-manager-pen (which
+    // also catches readings while this app is closed).
+    QSettings settings(QStringLiteral("lambda-manager"), QStringLiteral("lambda-manager"));
+    if (m_battery >= 0) {
+        settings.setValue(QStringLiteral("Pen/lastBattery"), m_battery);
+        settings.setValue(QStringLiteral("Pen/lastBatteryTime"), QDateTime::currentDateTimeUtc().toString(Qt::ISODate));
+    }
+    m_lastBattery = settings.value(QStringLiteral("Pen/lastBattery"), -1).toInt();
+    const QDateTime when = QDateTime::fromString(settings.value(QStringLiteral("Pen/lastBatteryTime")).toString(), Qt::ISODate);
+    m_lastBatteryAge.clear();
+    if (when.isValid()) {
+        const qint64 minutes = when.secsTo(QDateTime::currentDateTimeUtc()) / 60;
+        if (minutes < 1) {
+            m_lastBatteryAge = tr("just now");
+        } else if (minutes < 60) {
+            m_lastBatteryAge = tr("%n minute(s) ago", nullptr, int(minutes));
+        } else if (minutes < 48 * 60) {
+            m_lastBatteryAge = tr("%n hour(s) ago", nullptr, int(minutes / 60));
+        } else {
+            m_lastBatteryAge = QLocale().toString(when.toLocalTime(), QLocale::ShortFormat);
+        }
+    }
 
     m_buttonServiceRunning = !Sysfs::run(QStringLiteral("pgrep"), {QStringLiteral("-u"), QString::number(getuid()), QStringLiteral("-f"), QStringLiteral("lambda-manager-pen")}).isEmpty();
 
