@@ -22,7 +22,8 @@ qt_policy(SET QTP0001 NEW)
 # Reverse-DNS ids: the app (desktop file, icon) and the root helper (D-Bus
 # name and polkit action prefix; D-Bus names can't contain "-").
 set(LAMBDA_APP_ID "io.github.aurora_stfm.LambdaManager")
-set(LAMBDA_HELPER_ID "io.github.aurora_stfm.lambdamanager")
+set(LAMBDA_HELPER_ID "io.github.aurorastfm.lambdamanager")
+# polkit action names allow only [0-9a-z.], so no underscore here.
 
 add_subdirectory(src)
 

@@ -2,25 +2,25 @@
 Name=Lambda Manager
 Icon=io.github.aurora_stfm.LambdaManager
 
-[io.github.aurora_stfm.lambdamanager.restartaudio]
+[io.github.aurorastfm.lambdamanager.restartaudio]
 Name=Restart the audio DSP
 Description=Authentication is required to start or restart the Surface Pro X audio DSP.
 Policy=auth_admin
 Persistence=session
 
-[io.github.aurora_stfm.lambdamanager.restartsensors]
+[io.github.aurorastfm.lambdamanager.restartsensors]
 Name=Restart the sensors
 Description=Authentication is required to restart the Surface Pro X sensor services.
 Policy=auth_admin
 Persistence=session
 
-[io.github.aurora_stfm.lambdamanager.restarttouch]
+[io.github.aurorastfm.lambdamanager.restarttouch]
 Name=Restart touch and pen
 Description=Authentication is required to restart the Surface Pro X touchscreen service.
 Policy=auth_admin
 Persistence=session
 
-[io.github.aurora_stfm.lambdamanager.readserial]
+[io.github.aurorastfm.lambdamanager.readserial]
 Name=Read the serial number
 Description=Authentication is required to read the device's serial number.
 Policy=yes
