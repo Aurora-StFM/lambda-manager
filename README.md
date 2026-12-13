@@ -28,9 +28,11 @@ colour profiles, audio presets. See the kit's
 
 ## Pictures
 
-The Device and Accessories pages show drawings of a tablet on its kickstand,
-a keyboard cover and a pen. They're original drawings, not Microsoft's product
-photos, which aren't licensed for redistribution. To see your own pictures
+The Device and Accessories pages show pictures of a tablet on its kickstand,
+a keyboard cover and a pen. They're vector traces of the maintainer's own
+photos of their Surface Pro X, Signature Keyboard and Slim Pen (logos, key
+legends and markings left out), not Microsoft's product photos, which aren't
+licensed for redistribution. To see your own pictures
 instead, put `device.png`, `cover.png` or `pen.png` (or `.jpg`, `.webp`,
 `.svg`) in `~/.local/share/lambda-manager/images/`.
 
@@ -62,8 +64,8 @@ src/battery.*             Battery page data (refreshes every 5 s)
 src/kitcontrols.*         Kit controls page data and restart actions
 src/sysfs.*               reading /sys and running short commands
 src/qml/                  the pages (Kirigami)
-src/images/               drawings of the device, cover and pen (original, no product photos)
-tools/draw_device.py      generates src/images/device.svg from a small 3D model
+src/images/               traced pictures of the device, cover and pen (no product photos)
+tools/trace_images.py     writes src/images/*.svg from the traced outlines
 src/helper/               the root helper and its polkit actions
 src/pend/                 lambda-manager-pen: runs the pen top-button commands
 data/                     desktop entry, AppStream metadata, icon
