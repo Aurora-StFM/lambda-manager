@@ -14,6 +14,7 @@ qt_add_qml_module(lambda-manager
         qml/StatusCard.qml
         qml/PerformancePage.qml
         qml/PenPage.qml
+        qml/AccessoriesPage.qml
     SOURCES
         sysfs.cpp sysfs.h
         deviceinfo.cpp deviceinfo.h
@@ -21,6 +22,11 @@ qt_add_qml_module(lambda-manager
         kitcontrols.cpp kitcontrols.h
         performance.cpp performance.h
         pen.cpp pen.h
+        accessories.cpp accessories.h
+    RESOURCES
+        images/device.svg
+        images/cover.svg
+        images/pen.svg
 )
 
 target_compile_definitions(lambda-manager PRIVATE

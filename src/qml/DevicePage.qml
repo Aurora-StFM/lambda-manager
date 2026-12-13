@@ -27,10 +27,15 @@ Kirigami.ScrollablePage {
             Layout.alignment: Qt.AlignHCenter
             spacing: Kirigami.Units.largeSpacing * 2
 
-            Kirigami.Icon {
-                source: "io.github.aurora_stfm.LambdaManager"
-                implicitWidth: Kirigami.Units.iconSizes.enormous
-                implicitHeight: Kirigami.Units.iconSizes.enormous
+            // A drawing of the device, or the user's own photo
+            // (~/.local/share/lambda-manager/images/device.png).
+            Image {
+                source: Accessories.image("device")
+                fillMode: Image.PreserveAspectFit
+                Layout.preferredWidth: Kirigami.Units.gridUnit * 14
+                Layout.preferredHeight: Kirigami.Units.gridUnit * 11
+                sourceSize.width: Kirigami.Units.gridUnit * 28
+                smooth: true
             }
             ColumnLayout {
                 Kirigami.Heading {
