@@ -2,7 +2,6 @@
 // Main window: a sidebar with the sections, like the Surface app on Windows.
 
 import QtQuick
-import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
 
 Kirigami.ApplicationWindow {

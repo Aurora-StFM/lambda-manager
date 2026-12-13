@@ -18,6 +18,7 @@ find_package(Qt6 ${QT_MIN_VERSION} REQUIRED COMPONENTS Core Gui Widgets Qml Quic
 find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS CoreAddons Auth Kirigami)
 
 qt_policy(SET QTP0001 NEW)
+qt_policy(SET QTP0004 NEW)
 
 # Reverse-DNS ids: the app (desktop file, icon) and the root helper (D-Bus
 # name and polkit action prefix; D-Bus names can't contain "-").
