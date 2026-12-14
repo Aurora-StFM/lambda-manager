@@ -15,7 +15,7 @@ of the Surface app on Windows. Made for KDE Plasma (Qt 6 and Kirigami) and the
 | **Battery** | Charge, charging or discharging power, time left, health (capacity compared with new) and charge cycles. |
 | **Performance** | KDE's power profile, the Surface's own power mode (the embedded controller's setting that Windows' power slider changes), and live CPU and GPU clocks and temperature. |
 | **Pen** | The Surface pen over Bluetooth: connected or asleep, battery, pairing (hold the top button until the light flashes white) and forgetting; commands for the top button's click, double click and press-and-hold (run by `lambda-manager-pen`, which starts with the session); a shortcut to KDE's drawing tablet settings for pressure and the side button. |
-| **Kit controls** | State of the audio DSP, the sensors and touch/pen, with a button to start or restart each. |
+| **Kit controls** | State of the audio DSP, the sensors and touch/pen, with a button to start or restart each. A switch that makes Flatpak GTK 4 apps draw with OpenGL, since the Adreno 680's Vulkan driver corrupts them. |
 
 The restart buttons need root. They go through a small helper program
 (KAuth), which runs as root only when needed and only ever does those few fixed
@@ -62,6 +62,7 @@ src/main.cpp              starts the Qt Quick app
 src/deviceinfo.*          Device page data
 src/battery.*             Battery page data (refreshes every 5 s)
 src/kitcontrols.*         Kit controls page data and restart actions
+src/graphics.*            the GTK 4 OpenGL switch (Flatpak's global override)
 src/sysfs.*               reading /sys and running short commands
 src/qml/                  the pages (Kirigami)
 src/images/               traced pictures of the device, cover and pen (no product photos)

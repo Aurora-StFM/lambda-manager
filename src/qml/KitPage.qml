@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 import QtQuick
+import QtQuick.Controls as Controls
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import LambdaManager
@@ -15,6 +16,14 @@ Kirigami.ScrollablePage {
             Layout.fillWidth: true
             type: Kirigami.MessageType.Error
             text: KitControls.lastError
+            visible: text.length > 0
+            showCloseButton: true
+        }
+
+        Kirigami.InlineMessage {
+            Layout.fillWidth: true
+            type: Kirigami.MessageType.Error
+            text: Graphics.lastError
             visible: text.length > 0
             showCloseButton: true
         }
@@ -48,6 +57,56 @@ Kirigami.ScrollablePage {
             busy: KitControls.busy === "touch"
             canRun: KitControls.busy.length === 0
             onRun: KitControls.restartTouch()
+        }
+
+        Kirigami.Heading {
+            text: qsTr("Graphics")
+            level: 2
+            Layout.topMargin: Kirigami.Units.largeSpacing
+        }
+
+        Kirigami.AbstractCard {
+            Layout.fillWidth: true
+            visible: Graphics.flatpakAvailable
+
+            contentItem: RowLayout {
+                spacing: Kirigami.Units.largeSpacing
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 0
+
+                    Kirigami.Heading {
+                        text: qsTr("OpenGL for GTK 4 apps (Flatpak)")
+                        level: 3
+                    }
+                    Controls.Label {
+                        Layout.fillWidth: true
+                        text: qsTr("GNOME and other GTK 4 apps draw with Vulkan, which the Adreno 680's driver corrupts into torn, displaced tiles. With this on, Flatpak GTK 4 apps draw with OpenGL instead. Other apps aren't affected. Restart open apps for it to take effect.")
+                        color: Kirigami.Theme.disabledTextColor
+                        wrapMode: Text.Wrap
+                    }
+                    Controls.Label {
+                        Layout.fillWidth: true
+                        visible: Graphics.gtkOpenGLFromSystem
+                        text: qsTr("On for all users by the system's settings.")
+                        color: Kirigami.Theme.disabledTextColor
+                        wrapMode: Text.Wrap
+                    }
+                }
+                Controls.BusyIndicator {
+                    running: Graphics.busy
+                    visible: Graphics.busy
+                }
+                Controls.Switch {
+                    checked: Graphics.gtkOpenGL
+                    enabled: !Graphics.busy
+                    onToggled: {
+                        Graphics.setGtkOpenGL(checked)
+                        checked = Qt.binding(() => Graphics.gtkOpenGL)
+                    }
+                }
+            }
         }
     }
 }

@@ -23,6 +23,7 @@ qt_add_qml_module(lambda-manager
         performance.cpp performance.h
         pen.cpp pen.h
         accessories.cpp accessories.h
+        graphics.cpp graphics.h
     RESOURCES
         images/device.svg
         images/cover.svg
