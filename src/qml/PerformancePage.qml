@@ -125,6 +125,10 @@ Kirigami.ScrollablePage {
                 text: Performance.gpuMaxMHz > 0 ? qsTr("%1 MHz (up to %2)").arg(Performance.gpuCurMHz).arg(Performance.gpuMaxMHz) : qsTr("Unknown")
             }
             Controls.Label {
+                Kirigami.FormData.label: qsTr("Graphics load:")
+                text: Performance.gpuLoad >= 0 ? qsTr("%1 %").arg(Performance.gpuLoad) : qsTr("Measuring…")
+            }
+            Controls.Label {
                 Kirigami.FormData.label: qsTr("CPU governor:")
                 text: Performance.governor
             }

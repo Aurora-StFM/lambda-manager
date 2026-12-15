@@ -8,6 +8,8 @@
 #include <QString>
 #include <QStringList>
 #include <QTimer>
+
+#include "gpuload.h"
 #include <QtQml/qqmlregistration.h>
 
 class Performance : public QObject
@@ -33,6 +35,8 @@ class Performance : public QObject
     Q_PROPERTY(int efficientMaxMHz MEMBER m_efficientMaxMHz NOTIFY changed)
     Q_PROPERTY(int gpuCurMHz MEMBER m_gpuCurMHz NOTIFY changed)
     Q_PROPERTY(int gpuMaxMHz MEMBER m_gpuMaxMHz NOTIFY changed)
+    // Percent, or -1 when unknown.
+    Q_PROPERTY(int gpuLoad MEMBER m_gpuLoad NOTIFY changed)
     Q_PROPERTY(double cpuTemp MEMBER m_cpuTemp NOTIFY changed)
 
     Q_PROPERTY(bool busy MEMBER m_busy NOTIFY changed)
@@ -58,6 +62,8 @@ private:
     QString m_governor;
     int m_fastCurMHz = 0, m_fastMaxMHz = 0, m_efficientCurMHz = 0, m_efficientMaxMHz = 0;
     int m_gpuCurMHz = 0, m_gpuMaxMHz = 0;
+    int m_gpuLoad = -1;
+    GpuLoad m_gpuLoadSampler;
     double m_cpuTemp = 0;
     bool m_busy = false;
     QString m_lastError;

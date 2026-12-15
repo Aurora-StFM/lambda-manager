@@ -73,6 +73,7 @@ void Performance::refresh()
         m_gpuCurMHz = mhz(gpus.constFirst() + QStringLiteral("/cur_freq"), 1e6);
         m_gpuMaxMHz = mhz(gpus.constFirst() + QStringLiteral("/max_freq"), 1e6);
     }
+    m_gpuLoad = m_gpuLoadSampler.sample();
 
     // Hottest CPU sensor (zones "cpu0-thermal" ... "cpu7-bottom-thermal").
     m_cpuTemp = 0;

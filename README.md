@@ -63,6 +63,7 @@ src/deviceinfo.*          Device page data
 src/battery.*             Battery page data (refreshes every 5 s)
 src/kitcontrols.*         Kit controls page data and restart actions
 src/graphics.*            the GTK 4 OpenGL switch (Flatpak's global override)
+src/gpuload.*             GPU load from the DRM per-client counters (/proc/*/fdinfo)
 src/sysfs.*               reading /sys and running short commands
 src/qml/                  the pages (Kirigami)
 src/images/               traced pictures of the device, cover and pen (no product photos)
