@@ -47,7 +47,7 @@ On Fedora:
 sudo dnf install cmake ninja-build gcc-c++ extra-cmake-modules \
     qt6-qtbase-devel qt6-qtdeclarative-devel \
     kf6-kirigami-devel kf6-kcoreaddons-devel kf6-kauth-devel kf6-bluez-qt-devel \
-    libksysguard-devel
+    libksysguard-devel lm_sensors-devel
 git clone https://github.com/Aurora-StFM/lambda-manager
 cd lambda-manager
 cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr
@@ -61,7 +61,7 @@ Manager** in the launcher, or run `lambda-manager`.
 
 ### GPU sensors in Plasma
 
-With `libksysguard-devel` installed, the build also makes a plugin for
+With `libksysguard-devel` and `lm_sensors-devel` installed, the build also makes a plugin for
 Plasma's system statistics service (ksystemstats) that shows the Adreno GPU
 in System Monitor and the sensor widgets: usage, clock and temperature.
 Plasma's own GPU plugin only knows PCI graphics cards (AMD, Intel, NVIDIA).

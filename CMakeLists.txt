@@ -28,7 +28,7 @@ set(LAMBDA_HELPER_ID "io.github.aurorastfm.lambdamanager")
 
 add_subdirectory(src)
 
-# GPU sensors for Plasma's System Monitor (needs libksysguard-devel).
+# GPU sensors for Plasma's System Monitor (needs libksysguard-devel and lm_sensors-devel).
 find_package(KSysGuard QUIET)
 set_package_properties(KSysGuard PROPERTIES TYPE OPTIONAL
     PURPOSE "GPU usage, clock and temperature in Plasma's System Monitor and widgets")
@@ -36,7 +36,7 @@ option(LAMBDA_KSYSTEMSTATS_PLUGIN "Build the Adreno GPU plugin for Plasma's syst
 if(LAMBDA_KSYSTEMSTATS_PLUGIN AND KSysGuard_FOUND)
     add_subdirectory(ksystemstats)
 elseif(LAMBDA_KSYSTEMSTATS_PLUGIN)
-    message(STATUS "Not building the GPU plugin for Plasma: install libksysguard-devel")
+    message(STATUS "Not building the GPU plugin for Plasma: install libksysguard-devel and lm_sensors-devel")
 endif()
 
 install(FILES data/${LAMBDA_APP_ID}.desktop DESTINATION ${KDE_INSTALL_APPDIR})
