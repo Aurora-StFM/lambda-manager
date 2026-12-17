@@ -15,10 +15,11 @@ jobs:
           dnf -y install git cmake ninja-build gcc-c++ extra-cmake-modules
           qt6-qtbase-devel qt6-qtdeclarative-devel
           kf6-kirigami-devel kf6-kcoreaddons-devel kf6-kauth-devel kf6-bluez-qt-devel
+          libksysguard-devel
           desktop-file-utils libappstream-glib
       - uses: actions/checkout@v4
       - name: Configure
-        run: cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=RelWithDebInfo
+        run: cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=RelWithDebInfo -DLAMBDA_KSYSTEMSTATS_PLUGIN=ON
       - name: Build
         run: cmake --build build
       - name: Install into a staging directory

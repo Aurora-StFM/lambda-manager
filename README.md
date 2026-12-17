@@ -15,7 +15,10 @@ of the Surface app on Windows. Made for KDE Plasma (Qt 6 and Kirigami) and the
 | **Battery** | Charge, charging or discharging power, time left, health (capacity compared with new) and charge cycles. |
 | **Performance** | KDE's power profile, the Surface's own power mode (the embedded controller's setting that Windows' power slider changes), and live CPU and GPU clocks and temperature. |
 | **Pen** | The Surface pen over Bluetooth: connected or asleep, battery, pairing (hold the top button until the light flashes white) and forgetting; commands for the top button's click, double click and press-and-hold (run by `lambda-manager-pen`, which starts with the session); a shortcut to KDE's drawing tablet settings for pressure and the side button. |
-| **Kit controls** | State of the audio DSP, the sensors and touch/pen, with a button to start or restart each. A switch that makes Flatpak GTK 4 apps draw with OpenGL, since the Adreno 680's Vulkan driver corrupts them. |
+| **Kit controls** | State of the audio DSP, the sensors and touch/pen, with a button to start or restart each (and to stop audio). A switch that makes Flatpak GTK 4 apps draw with OpenGL, since the Adreno 680's Vulkan driver corrupts them. |
+
+Outside the app, an optional plugin shows the GPU in Plasma's System Monitor
+and sensor widgets (see [GPU sensors in Plasma](#gpu-sensors-in-plasma)).
 
 The restart buttons need root. They go through a small helper program
 (KAuth), which runs as root only when needed and only ever does those few fixed
@@ -43,7 +46,8 @@ On Fedora:
 ```bash
 sudo dnf install cmake ninja-build gcc-c++ extra-cmake-modules \
     qt6-qtbase-devel qt6-qtdeclarative-devel \
-    kf6-kirigami-devel kf6-kcoreaddons-devel kf6-kauth-devel kf6-bluez-qt-devel
+    kf6-kirigami-devel kf6-kcoreaddons-devel kf6-kauth-devel kf6-bluez-qt-devel \
+    libksysguard-devel
 git clone https://github.com/Aurora-StFM/lambda-manager
 cd lambda-manager
 cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr
@@ -54,6 +58,26 @@ sudo cmake --install build
 `cmake --install` is needed even for testing: the root helper only works once
 its D-Bus and polkit files are installed. The app shows up as **Lambda
 Manager** in the launcher, or run `lambda-manager`.
+
+### GPU sensors in Plasma
+
+With `libksysguard-devel` installed, the build also makes a plugin for
+Plasma's system statistics service (ksystemstats) that shows the Adreno GPU
+in System Monitor and the sensor widgets: usage, clock and temperature.
+Plasma's own GPU plugin only knows PCI graphics cards (AMD, Intel, NVIDIA).
+The plugin goes in its own directory, and a drop-in for the
+`plasma-ksystemstats` user service loads it in place of Plasma's. After
+installing, restart the service once:
+
+```bash
+systemctl --user daemon-reload
+systemctl --user restart plasma-ksystemstats.service
+```
+
+Usage is the share of time the GPU was busy, from the GPU time the msm
+driver reports for each program. Rebuild Lambda Manager if a Plasma update
+changes libksysguard's plugin interface (the service then logs that it
+couldn't load the plugin, and falls back to nothing for GPUs).
 
 ## Layout
 
@@ -70,6 +94,7 @@ src/images/               traced pictures of the device, cover and pen (no produ
 tools/trace_images.py     writes src/images/*.svg from the traced outlines
 src/helper/               the root helper and its polkit actions
 src/pend/                 lambda-manager-pen: runs the pen top-button commands
+ksystemstats/             Adreno GPU sensors for Plasma's System Monitor (optional)
 data/                     desktop entry, AppStream metadata, icon
 ```
 

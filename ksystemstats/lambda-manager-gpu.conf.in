@@ -1,0 +1,4 @@
+# Lambda Manager: load its GPU sensor plugin (Adreno/msm) in place of
+# Plasma's PCI-only one. See ksystemstats/CMakeLists.txt in Lambda Manager.
+[Service]
+Environment=QT_PLUGIN_PATH=@LAMBDA_KSYSTEMSTATS_PLUGIN_DIR@

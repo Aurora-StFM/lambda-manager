@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 cmake_minimum_required(VERSION 3.20)
 
-project(lambda-manager VERSION 0.6.3 LANGUAGES CXX)
+project(lambda-manager VERSION 0.7.0 LANGUAGES CXX)
 
 set(QT_MIN_VERSION 6.6.0)
 set(KF_MIN_VERSION 6.0.0)
@@ -27,6 +27,17 @@ set(LAMBDA_HELPER_ID "io.github.aurorastfm.lambdamanager")
 # polkit action names allow only [0-9a-z.], so no underscore here.
 
 add_subdirectory(src)
+
+# GPU sensors for Plasma's System Monitor (needs libksysguard-devel).
+find_package(KSysGuard QUIET)
+set_package_properties(KSysGuard PROPERTIES TYPE OPTIONAL
+    PURPOSE "GPU usage, clock and temperature in Plasma's System Monitor and widgets")
+option(LAMBDA_KSYSTEMSTATS_PLUGIN "Build the Adreno GPU plugin for Plasma's system statistics" ON)
+if(LAMBDA_KSYSTEMSTATS_PLUGIN AND KSysGuard_FOUND)
+    add_subdirectory(ksystemstats)
+elseif(LAMBDA_KSYSTEMSTATS_PLUGIN)
+    message(STATUS "Not building the GPU plugin for Plasma: install libksysguard-devel")
+endif()
 
 install(FILES data/${LAMBDA_APP_ID}.desktop DESTINATION ${KDE_INSTALL_APPDIR})
 install(FILES data/${LAMBDA_APP_ID}.metainfo.xml DESTINATION ${KDE_INSTALL_METAINFODIR})

@@ -20,6 +20,11 @@
   </developer>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.7.0" date="2026-12-18">
+      <description>
+        <p>An optional plugin shows the Adreno GPU in Plasma's System Monitor and sensor widgets: usage, clock and temperature.</p>
+      </description>
+    </release>
     <release version="0.6.3" date="2026-12-18">
       <description>
         <p>Kit controls: a Stop button for the audio DSP, which leaves audio as it is after boot (needs surface-pro-x-support 1.26).</p>
