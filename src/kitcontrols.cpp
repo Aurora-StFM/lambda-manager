@@ -105,6 +105,11 @@ void KitControls::restartAudio()
     runHelperAction(QStringLiteral("restartaudio"), QStringLiteral("audio"));
 }
 
+void KitControls::stopAudio()
+{
+    runHelperAction(QStringLiteral("stopaudio"), QStringLiteral("audio"));
+}
+
 void KitControls::restartSensors()
 {
     runHelperAction(QStringLiteral("restartsensors"), QStringLiteral("sensors"));

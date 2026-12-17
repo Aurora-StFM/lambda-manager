@@ -30,13 +30,15 @@ Kirigami.ScrollablePage {
 
         StatusCard {
             title: qsTr("Audio")
-            description: qsTr("The audio DSP runs the speakers. Restarting it also restarts PipeWire, so playing audio stops briefly.")
+            description: qsTr("The audio DSP runs the speakers and microphones. Restarting it also restarts PipeWire, so playing audio stops briefly. Stopping it leaves audio as it is after boot.")
             statusText: KitControls.audioState
             ok: KitControls.audioOk
             busy: KitControls.busy === "audio"
             buttonText: KitControls.audioRunning ? qsTr("Restart") : qsTr("Start")
             canRun: KitControls.busy.length === 0
             onRun: KitControls.restartAudio()
+            secondaryText: KitControls.audioRunning ? qsTr("Stop") : ""
+            onRunSecondary: KitControls.stopAudio()
         }
 
         StatusCard {

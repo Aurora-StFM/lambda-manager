@@ -69,6 +69,29 @@ ActionReply LambdaHelper::restartaudio(const QVariantMap &)
     return ActionReply::SuccessReply();
 }
 
+ActionReply LambdaHelper::stopaudio(const QVariantMap &)
+{
+    // "off" stops the ADSP like "stop", then brings PipeWire back without it
+    // (as after boot) and forgets that the DSP was running, so the next
+    // resume from sleep doesn't start it again. Added in support 1.26.
+    ActionReply error;
+    QFile script(AUDIO_SCRIPT);
+    if (!script.open(QIODevice::ReadOnly)) {
+        error = ActionReply::HelperErrorReply();
+        error.setErrorDescription(QStringLiteral("%1 is missing; is surface-pro-x-support installed?").arg(AUDIO_SCRIPT));
+        return error;
+    }
+    if (!script.readAll().contains("\n    off)")) {
+        error = ActionReply::HelperErrorReply();
+        error.setErrorDescription(QStringLiteral("Stopping audio needs surface-pro-x-support 1.26 or later."));
+        return error;
+    }
+    if (!run(AUDIO_SCRIPT, {QStringLiteral("off")}, 90000, &error)) {
+        return error;
+    }
+    return ActionReply::SuccessReply();
+}
+
 ActionReply LambdaHelper::restartsensors(const QVariantMap &)
 {
     // spx-sensors starts the sensor stack and then restarts iio-sensor-proxy

@@ -17,6 +17,7 @@ class LambdaHelper : public QObject
 
 public Q_SLOTS:
     KAuth::ActionReply restartaudio(const QVariantMap &args);
+    KAuth::ActionReply stopaudio(const QVariantMap &args);
     KAuth::ActionReply restartsensors(const QVariantMap &args);
     KAuth::ActionReply restarttouch(const QVariantMap &args);
     KAuth::ActionReply readserial(const QVariantMap &args);

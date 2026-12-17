@@ -33,6 +33,8 @@ public:
     Q_INVOKABLE void refresh();
     // Start the audio DSP, or stop and start it if it is running.
     Q_INVOKABLE void restartAudio();
+    // Stop the audio DSP and leave audio as it is after boot.
+    Q_INVOKABLE void stopAudio();
     Q_INVOKABLE void restartSensors();
     Q_INVOKABLE void restartTouch();
 

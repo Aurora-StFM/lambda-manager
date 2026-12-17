@@ -16,8 +16,12 @@ Kirigami.AbstractCard {
     property bool busy
     property bool canRun: true
     property string buttonText: qsTr("Restart")
+    // An optional second button (for example "Stop"), left of the first.
+    property string secondaryText
+    property string secondaryIcon: "media-playback-stop"
 
     signal run()
+    signal runSecondary()
 
     Layout.fillWidth: true
 
@@ -54,6 +58,13 @@ Kirigami.AbstractCard {
         Controls.BusyIndicator {
             running: card.busy
             visible: card.busy
+        }
+        Controls.Button {
+            text: card.secondaryText
+            icon.name: card.secondaryIcon
+            visible: card.secondaryText.length > 0
+            enabled: card.canRun && !card.busy
+            onClicked: card.runSecondary()
         }
         Controls.Button {
             text: card.buttonText

@@ -8,6 +8,12 @@ Description=Authentication is required to start or restart the Surface Pro X aud
 Policy=auth_admin
 Persistence=session
 
+[io.github.aurorastfm.lambdamanager.stopaudio]
+Name=Stop the audio DSP
+Description=Authentication is required to stop the Surface Pro X audio DSP.
+Policy=auth_admin
+Persistence=session
+
 [io.github.aurorastfm.lambdamanager.restartsensors]
 Name=Restart the sensors
 Description=Authentication is required to restart the Surface Pro X sensor services.
