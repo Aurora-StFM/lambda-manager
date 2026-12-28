@@ -46,7 +46,7 @@ else
     echo "No build/install_manifest.txt found; removing the known Qt version paths."
     files=(
         /usr/bin/lambda-manager
-        /usr/libexec/lambda-manager-pen
+        /usr/lib64/libexec/lambda-manager-pen
         /usr/libexec/kf6/kauth/lambda-manager-helper
         /usr/share/dbus-1/system-services/$helper_id.service
         /usr/share/dbus-1/system.d/$helper_id.conf
@@ -89,5 +89,5 @@ pkill -x lambda-manager-pen 2>/dev/null && echo "stopped the running Qt pen serv
 
 echo
 echo "Left over (should list only the GTK version, plus the GPU plugin unless --all):"
-ls -d /usr/bin/lambda-manager* /usr/libexec/lambda-manager* /usr/lib64/lambda-manager \
+ls -d /usr/bin/lambda-manager* /usr/libexec/lambda-manager* /usr/lib64/libexec/lambda-manager* /usr/lib64/lambda-manager \
       /etc/xdg/autostart/*LambdaManager* /usr/share/applications/*LambdaManager* 2>/dev/null || true
