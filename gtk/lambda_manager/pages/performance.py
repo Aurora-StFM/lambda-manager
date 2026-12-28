@@ -88,7 +88,7 @@ class RadioRows:
 
 
 class PerformancePage(Section):
-    icon_name = "power-profile-balanced-symbolic"
+    icon_name = ("power-profile-balanced-symbolic", "battery-profile-balanced-symbolic", "speedometer-symbolic")
     interval = 2
 
     def __init__(self):

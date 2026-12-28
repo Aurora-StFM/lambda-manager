@@ -3,7 +3,7 @@
 
 import os
 
-from gi.repository import Adw, GLib, Gtk
+from gi.repository import Adw, Gio, GLib, Gtk
 
 from . import config
 
@@ -100,8 +100,24 @@ def note(text):
     return label
 
 
+def themed_icon(names):
+    """An icon from the first of `names` the icon theme has.
+
+    Icon themes don't all use the same names: GNOME's Adwaita has
+    battery-level-100-symbolic and power-profile-balanced-symbolic, KDE's
+    Breeze (which GTK apps use on Plasma) has neither and calls them
+    battery-full-symbolic and battery-profile-balanced-symbolic. GTK shows
+    a "missing icon" picture for a name the theme lacks, so list the
+    Adwaita name first and the others after it."""
+    if isinstance(names, str):
+        names = [names]
+    return Gio.ThemedIcon.new_from_names(list(names))
+
+
 def status_icon(ok):
-    return "emblem-ok-symbolic" if ok else "dialog-warning-symbolic"
+    if ok:
+        return themed_icon(["emblem-ok-symbolic", "checkmark-symbolic", "dialog-ok"])
+    return themed_icon(["dialog-warning-symbolic", "dialog-warning"])
 
 
 def battery_bar(width=160):
@@ -161,7 +177,7 @@ class StatusRow(Adw.ActionRow):
 
     def update(self, state, ok, busy, can_run=True, button_label=None, secondary_label=None):
         self.set_subtitle(state)
-        self.icon.set_from_icon_name(status_icon(ok))
+        self.icon.set_from_gicon(status_icon(ok))
         self.icon.remove_css_class("success" if not ok else "warning")
         self.icon.add_css_class("success" if ok else "warning")
         self.spinner.set_visible(busy)

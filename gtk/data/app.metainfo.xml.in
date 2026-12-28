@@ -35,6 +35,11 @@
   <releases>
     <release version="@VERSION@" date="2026-12-28">
       <description>
+        <p>The Battery and Performance icons show on Plasma too: the app now falls back to the names KDE's Breeze icon theme uses.</p>
+      </description>
+    </release>
+    <release version="0.8.0" date="2026-12-28">
+      <description>
         <p>First GTK 4 and libadwaita version, with the same pages as the Qt version: Device, Battery, Accessories, Performance, Pen and Kit controls. The window folds into one column on narrow screens, for the Surface in portrait.</p>
       </description>
     </release>

@@ -62,7 +62,7 @@ def read_battery():
 
 
 class BatteryPage(Section):
-    icon_name = "battery-level-100-symbolic"
+    icon_name = ("battery-level-100-symbolic", "battery-full-symbolic", "battery-100-symbolic")
     interval = 5
 
     def __init__(self):

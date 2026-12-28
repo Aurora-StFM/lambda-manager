@@ -9,7 +9,7 @@ import re
 from gi.repository import GLib, Gtk
 
 from .. import bluez, config, settings, sysfs
-from ..widgets import Section, battery_bar, group, heading_label, info_row, note, picture
+from ..widgets import Section, battery_bar, group, heading_label, info_row, note, picture, themed_icon
 
 _ = config.gettext
 
@@ -181,7 +181,8 @@ class AccessoriesPage(Section):
             pic.set_opacity(1 if item["ok"] else 0.5)
             box.append(pic)
         else:
-            icon = Gtk.Image(icon_name=item["icon"], pixel_size=64, width_request=160)
+            names = [item["icon"], item["icon"].removesuffix("-symbolic"), "bluetooth-symbolic", "preferences-system-bluetooth"]
+            icon = Gtk.Image(gicon=themed_icon(names), pixel_size=64, width_request=160)
             box.append(icon)
         text = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4, valign=Gtk.Align.CENTER, hexpand=True)
         title = heading_label(item["title"], css="title-2")

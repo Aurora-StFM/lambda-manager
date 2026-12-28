@@ -14,7 +14,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
-from . import config  # noqa: E402
+from . import config, widgets  # noqa: E402
 from .pages.accessories import AccessoriesPage  # noqa: E402
 from .pages.battery import BatteryPage  # noqa: E402
 from .pages.device import DevicePage  # noqa: E402
@@ -39,7 +39,7 @@ class Window(Adw.ApplicationWindow):
         for page in self.pages:
             row = Gtk.ListBoxRow()
             box = Gtk.Box(spacing=12, margin_top=6, margin_bottom=6, margin_start=6, margin_end=6)
-            box.append(Gtk.Image(icon_name=page.icon_name))
+            box.append(Gtk.Image(gicon=widgets.themed_icon(page.icon_name)))
             box.append(Gtk.Label(label=page.get_title(), xalign=0))
             row.set_child(box)
             self.sidebar_list.append(row)

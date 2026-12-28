@@ -5,7 +5,7 @@ source tree (gtk/run-from-source) uses the defaults below."""
 import gettext as _gettext
 import os
 
-VERSION = "0.8.0"
+VERSION = "0.8.1"
 APP_ID = "io.github.aurora_stfm.LambdaManager.Gtk"
 # The data folder (pictures) and the root helper's folder.
 PKGDATADIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "..", "src")
