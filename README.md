@@ -100,6 +100,12 @@ sudo cmake --install build
 its D-Bus and polkit files are installed. The app shows up as **Lambda
 Manager** in the launcher, or run `lambda-manager`.
 
+To remove it again (CMake has no uninstall step), run
+`tools/remove-qt-version.sh` from the same clone: it deletes the files listed
+in `build/install_manifest.txt`, or the known install paths if that's gone,
+and keeps the GTK version and the GPU sensor plugin (`--all` removes the
+plugin too, `--dry-run` only lists).
+
 ### GPU sensors in Plasma
 
 With `libksysguard-devel` and `lm_sensors-devel` installed, the build also makes a plugin for
