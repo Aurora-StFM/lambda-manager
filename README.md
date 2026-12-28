@@ -3,8 +3,19 @@
 <img src="data/icons/io.github.aurora_stfm.LambdaManager.svg" width="96" align="right" alt="A Surface Pro X seen from the side with its kickstand out, forming a λ">
 
 Settings and status for the **Microsoft Surface Pro X** on Linux, in the spirit
-of the Surface app on Windows. Made for KDE Plasma (Qt 6 and Kirigami) and the
-[Surface Pro X Fedora kit](https://github.com/Aurora-StFM/surface-pro-x-fedora).
+of the Surface app on Windows. Made for the
+[Surface Pro X Fedora kit](https://github.com/Aurora-StFM/surface-pro-x-fedora),
+in two versions:
+
+| Version | For | Built with | Command |
+|---|---|---|---|
+| Qt 6 / Kirigami | KDE Plasma | CMake (`CMakeLists.txt`) | `lambda-manager` |
+| GTK 4 / libadwaita (0.8, new) | GNOME, and touch; runs on Plasma too | meson (`meson.build`, `gtk/`) | `lambda-manager-gtk` |
+
+Both have the same pages and share the settings file
+(`~/.config/lambda-manager/lambda-manager.conf`), so the pen button commands
+carry over. They can be installed side by side, but only one pen button
+service should run (the first one to grab the pen's button gets the presses).
 
 ## What it does (0.5)
 
@@ -40,6 +51,36 @@ instead, put `device.png`, `cover.png` or `pen.png` (or `.jpg`, `.webp`,
 `.svg`) in `~/.local/share/lambda-manager/images/`.
 
 ## Building
+
+### GTK version
+
+On Fedora:
+
+```bash
+sudo dnf install meson python3-gobject gtk4 libadwaita
+git clone https://github.com/Aurora-StFM/lambda-manager
+cd lambda-manager
+meson setup build-gtk --prefix=/usr
+sudo meson install -C build-gtk
+```
+
+It's Python, so there's nothing to compile; meson puts the files in place.
+`meson install` is needed for the root actions (restarts, serial number,
+power mode): they go through `pkexec` and the installed polkit policy. The
+app shows up as **Lambda Manager** in the launcher, or run
+`lambda-manager-gtk`; `lambda-manager-gtk --page kit` opens a page directly.
+To try it without installing, run `gtk/run-from-source`.
+
+The pen button service (`lambda-manager-gtk-pen`) starts with your next
+login. To start it now: `/usr/libexec/lambda-manager-gtk/lambda-manager-gtk-pen &`.
+
+Differences from the Qt version: the root helper runs through `pkexec`
+instead of KAuth (same actions, same checks); the Pen page opens GNOME's or
+KDE's tablet settings, whichever desktop is running; the GTK 4 OpenGL switch
+is gone, since kernel 6.18.3-35 fixed the Adreno corruption it worked
+around; pages only refresh while they're shown.
+
+### Qt version
 
 On Fedora:
 
@@ -80,6 +121,17 @@ changes libksysguard's plugin interface (the service then logs that it
 couldn't load the plugin, and falls back to nothing for GPUs).
 
 ## Layout
+
+```
+meson.build, gtk/         the GTK version (Python, GTK 4, libadwaita)
+gtk/lambda_manager/       the app: main.py (window), pages/, sysfs, BlueZ, settings
+gtk/helper/               the root helper (pkexec) and its two entry points
+gtk/pen/                  lambda-manager-gtk-pen: runs the pen top-button commands
+gtk/data/                 desktop entries, AppStream metadata, polkit policy
+gtk/tests/                make-fake-root.py: a made-up Surface /sys tree for testing
+```
+
+The Qt version:
 
 ```
 src/main.cpp              starts the Qt Quick app

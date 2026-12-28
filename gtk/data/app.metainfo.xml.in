@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>@APP_ID@</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Lambda Manager</name>
+  <summary>Settings and status for the Surface Pro X</summary>
+  <description>
+    <p>
+      Lambda Manager is to the Surface Pro X on Linux what the Surface app is on
+      Windows: device and firmware information, battery health, accessories,
+      the pen, power settings, and controls for the parts of the Surface Pro X
+      Fedora kit that sometimes need a restart.
+    </p>
+    <p>
+      This is the GTK 4 and libadwaita version, made for GNOME and for touch.
+    </p>
+  </description>
+  <launchable type="desktop-id">@APP_ID@.desktop</launchable>
+  <url type="homepage">https://github.com/Aurora-StFM/lambda-manager</url>
+  <url type="bugtracker">https://github.com/Aurora-StFM/lambda-manager/issues</url>
+  <developer id="io.github.aurora_stfm">
+    <name>Aurora-StFM</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <releases>
+    <release version="@VERSION@" date="2026-12-28">
+      <description>
+        <p>First GTK 4 and libadwaita version, with the same pages as the Qt version: Device, Battery, Accessories, Performance, Pen and Kit controls. The window folds into one column on narrow screens, for the Surface in portrait.</p>
+      </description>
+    </release>
+  </releases>
+</component>

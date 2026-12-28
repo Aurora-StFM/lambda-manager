@@ -1,0 +1,6 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Lambda Manager's root helper, "@GROUP@" actions. pkexec runs this file, and
+# the polkit action io.github.aurorastfm.lambdamanager.gtk.@GROUP@ decides who
+# may. -I: ignore the environment and the user's Python paths.
+exec @PYTHON@ -I @LIBEXECDIR@/helper.py --group @GROUP@ "$@"

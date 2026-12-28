@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Lambda Manager
+GenericName=Surface Pro X settings
+Comment=Device information, battery health and controls for the Surface Pro X
+Exec=lambda-manager-gtk
+Icon=@APP_ID@
+Terminal=false
+Categories=GTK;GNOME;Settings;HardwareSettings;
+Keywords=Surface;Pro X;battery;audio;sensors;touch;pen;
+StartupNotify=true
+X-GNOME-UsesNotifications=false

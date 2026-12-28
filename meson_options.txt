@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+option('python', type: 'string', value: 'python3',
+  description: 'Python interpreter to run the app with (needs PyGObject)')

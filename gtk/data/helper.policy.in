@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Lambda Manager</vendor>
+  <vendor_url>https://github.com/Aurora-StFM/lambda-manager</vendor_url>
+  <icon_name>@APP_ID@</icon_name>
+
+  <!-- Restarting or stopping the kit's audio DSP, sensors and touch service. -->
+  <action id="io.github.aurorastfm.lambdamanager.gtk.admin">
+    <description>Restart the Surface Pro X kit's services</description>
+    <message>Authentication is required to restart or stop the Surface Pro X audio DSP, sensors or touchscreen service.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">@LIBEXECDIR@/admin-helper</annotate>
+  </action>
+
+  <!-- Reading the serial number and setting the Surface power mode. -->
+  <action id="io.github.aurorastfm.lambdamanager.gtk.user">
+    <description>Read the serial number or change the Surface power mode</description>
+    <message>Authentication is required to read the device's serial number or change the Surface power mode.</message>
+    <defaults>
+      <allow_any>no</allow_any>
+      <allow_inactive>no</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">@LIBEXECDIR@/user-helper</annotate>
+  </action>
+</policyconfig>

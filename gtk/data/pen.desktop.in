@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lambda Manager pen buttons
+Comment=Runs the commands set for the Surface pen's top button
+Exec=@LIBEXECDIR@/lambda-manager-gtk-pen
+Icon=@APP_ID@
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-Phase=Applications
+X-KDE-autostart-phase=2

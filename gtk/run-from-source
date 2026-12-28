@@ -1,0 +1,9 @@
+#!/bin/sh
+# Run the GTK version straight from the source tree, without installing.
+# The root helper actions (restarts, serial number, power mode) only work
+# once it is installed, since pkexec runs the installed helper.
+#
+# To try it against a made-up /sys tree on another computer:
+#   LAMBDA_MANAGER_ROOT=/path/to/fake-root gtk/run-from-source
+here=$(dirname "$(readlink -f "$0")")
+cd "$here" && exec python3 -c 'import sys; from lambda_manager.main import main; sys.exit(main())' "$@"

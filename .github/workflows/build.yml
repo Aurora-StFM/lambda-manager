@@ -32,3 +32,34 @@ jobs:
         run: |
           qmllint=$(command -v qmllint-qt6 || ls /usr/lib64/qt6/bin/qmllint 2>/dev/null || true)
           [ -n "$qmllint" ] && "$qmllint" -I build/src src/qml/*.qml || echo "qmllint not found, skipped"
+
+  # The GTK 4 / libadwaita version (gtk/, built with meson): install it,
+  # validate its files, lint the Python, and open every page against a
+  # made-up Surface /sys tree on a virtual display.
+  gtk:
+    runs-on: ubuntu-latest
+    container: registry.fedoraproject.org/fedora:44
+    steps:
+      - name: Install dependencies
+        run: >
+          dnf -y install git meson python3-gobject gtk4 libadwaita adwaita-icon-theme
+          librsvg2 desktop-file-utils libappstream-glib python3-pyflakes
+          xorg-x11-server-Xvfb xorg-x11-xauth
+      - uses: actions/checkout@v4
+      - name: Configure and install into a staging directory
+        run: |
+          meson setup build --prefix=/usr
+          DESTDIR=$PWD/stage meson install -C build
+          find stage -type f | sort
+      - name: Validate desktop files, metadata and polkit policy
+        run: |
+          desktop-file-validate stage/usr/share/applications/*.desktop stage/etc/xdg/autostart/*.desktop
+          appstream-util validate-relax --nonet stage/usr/share/metainfo/*.metainfo.xml
+          python3 -c "import sys, xml.dom.minidom as m; [m.parse(f) for f in sys.argv[1:]]" stage/usr/share/polkit-1/actions/*.policy
+      - name: Lint the Python
+        run: python3 -m pyflakes gtk/lambda_manager gtk/helper/helper.py gtk/pen/pen-buttons.py gtk/tests/make-fake-root.py
+      - name: Open every page (smoke test)
+        run: |
+          python3 gtk/tests/make-fake-root.py /tmp/fake-spx
+          meson setup build-test --prefix=$PWD/prefix && meson install -C build-test
+          LAMBDA_MANAGER_ROOT=/tmp/fake-spx xvfb-run -a prefix/bin/lambda-manager-gtk --smoke-test
