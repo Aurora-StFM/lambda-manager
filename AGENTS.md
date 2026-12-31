@@ -5,7 +5,7 @@ Guidance for AI coding agents (and humans) working on Lambda Manager.
 ## What this is
 
 An app for the Surface Pro X, used with the
-[Surface Pro X Fedora kit](https://github.com/Aurora-StFM/surface-pro-x-fedora),
+[Surface Pro X Fedora kit](https://github.com/PolarisBa/surface-pro-x-fedora),
 in two versions with the same pages: Qt 6 / Kirigami (KF6) for Plasma
 (`src/`, CMake) and GTK 4 / libadwaita in Python for GNOME and touch
 (`gtk/`, meson). The kit's `AGENTS.md` has the hardware background; this repo

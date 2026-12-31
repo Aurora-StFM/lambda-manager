@@ -180,8 +180,8 @@ class Application(Adw.Application):
             developer_name="Aurora-StFM",
             version=config.VERSION,
             comments=_("Settings and status for the Surface Pro X"),
-            website="https://github.com/Aurora-StFM/lambda-manager",
-            issue_url="https://github.com/Aurora-StFM/lambda-manager/issues",
+            website="https://github.com/PolarisBa/lambda-manager",
+            issue_url="https://github.com/PolarisBa/lambda-manager/issues",
             license_type=Gtk.License.GPL_3_0,
             copyright="© 2026 Aurora-StFM",
         )

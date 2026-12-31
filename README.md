@@ -4,7 +4,7 @@
 
 Settings and status for the **Microsoft Surface Pro X** on Linux, in the spirit
 of the Surface app on Windows. Made for the
-[Surface Pro X Fedora kit](https://github.com/Aurora-StFM/surface-pro-x-fedora),
+[Surface Pro X Fedora kit](https://github.com/PolarisBa/surface-pro-x-fedora),
 in two versions:
 
 | Version | For | Built with | Command |
@@ -38,7 +38,7 @@ serial number goes through the same helper without a password.
 
 Planned: power profiles made for this Surface, touch-to-pair for the pen, display
 colour profiles, audio presets. See the kit's
-[roadmap](https://github.com/Aurora-StFM/surface-pro-x-fedora/blob/main/docs/Roadmap.md).
+[roadmap](https://github.com/PolarisBa/surface-pro-x-fedora/blob/main/docs/Roadmap.md).
 
 ## Pictures
 
@@ -58,7 +58,7 @@ On Fedora:
 
 ```bash
 sudo dnf install meson python3-gobject gtk4 libadwaita
-git clone https://github.com/Aurora-StFM/lambda-manager
+git clone https://github.com/PolarisBa/lambda-manager
 cd lambda-manager
 meson setup build-gtk --prefix=/usr
 sudo meson install -C build-gtk
@@ -89,7 +89,7 @@ sudo dnf install cmake ninja-build gcc-c++ extra-cmake-modules \
     qt6-qtbase-devel qt6-qtdeclarative-devel \
     kf6-kirigami-devel kf6-kcoreaddons-devel kf6-kauth-devel kf6-bluez-qt-devel \
     libksysguard-devel lm_sensors-devel
-git clone https://github.com/Aurora-StFM/lambda-manager
+git clone https://github.com/PolarisBa/lambda-manager
 cd lambda-manager
 cmake -B build -G Ninja -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build

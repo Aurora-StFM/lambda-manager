@@ -18,8 +18,8 @@
     </p>
   </description>
   <launchable type="desktop-id">@APP_ID@.desktop</launchable>
-  <url type="homepage">https://github.com/Aurora-StFM/lambda-manager</url>
-  <url type="bugtracker">https://github.com/Aurora-StFM/lambda-manager/issues</url>
+  <url type="homepage">https://github.com/PolarisBa/lambda-manager</url>
+  <url type="bugtracker">https://github.com/PolarisBa/lambda-manager/issues</url>
   <developer id="io.github.aurora_stfm">
     <name>Aurora-StFM</name>
   </developer>
